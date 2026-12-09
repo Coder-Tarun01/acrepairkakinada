@@ -1,42 +1,77 @@
 import type { MetadataRoute } from 'next';
 import { SERVICES, SITE_CONFIG } from '@/data/siteData';
 
+const BASE_URL = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
-      url: SITE_CONFIG.siteUrl,
+      url: BASE_URL,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 1.0,
     },
     {
-      url: `${SITE_CONFIG.siteUrl}/services`,
+      url: `${BASE_URL}/services`,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
-      url: `${SITE_CONFIG.siteUrl}/faq`,
+      url: `${BASE_URL}/faq`,
       lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
-      url: `${SITE_CONFIG.siteUrl}/contact`,
+      url: `${BASE_URL}/contact`,
       lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
   ];
 
-  const serviceRoutes: MetadataRoute.Sitemap = SERVICES.map((service) => ({
-    url: `${SITE_CONFIG.siteUrl}/services/${service.slug}`,
-    lastModified: now,
-    changeFrequency: 'weekly',
-    priority: 0.85,
-  }));
+  const serviceRoutes: MetadataRoute.Sitemap = SERVICES.reduce<MetadataRoute.Sitemap>(
+    (acc, service) => {
+      const cleanSlug =
+        typeof service?.slug === 'string'
+          ? service.slug.trim().replace(/^\/+|\/+$/g, '')
+          : '';
 
-  return [...staticRoutes, ...serviceRoutes];
+      if (!cleanSlug) {
+        return acc;
+      }
+
+      acc.push({
+        url: `${BASE_URL}/services/${cleanSlug}`,
+        lastModified: now,
+        changeFrequency: 'weekly',
+        priority: 0.85,
+      });
+
+      return acc;
+    },
+    []
+  );
+
+  const seenUrls = new Set<string>();
+
+  return [...staticRoutes, ...serviceRoutes].filter((entry) => {
+    if (
+      typeof entry.url !== 'string' ||
+      entry.url.trim().length === 0 ||
+      !entry.url.startsWith('https://acrepairkakinada.taruninti.in')
+    ) {
+      return false;
+    }
+
+    if (seenUrls.has(entry.url)) {
+      return false;
+    }
+
+    seenUrls.add(entry.url);
+    return true;
+  });
 }
