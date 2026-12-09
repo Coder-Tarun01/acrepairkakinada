@@ -35,7 +35,7 @@ export const Hero: React.FC = () => {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Value Proposition & CTAs */}
-          <div className="lg:col-span-6 space-y-6">
+          <div className="lg:col-span-6 space-y-6 animate-fade-in-up">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-xs sm:text-sm font-semibold text-[#38BDF8]">
               <Sparkles className="w-4 h-4 text-[#14B8A6]" />
               <span>#1 Rated AC &amp; HVAC Specialists in Kakinada</span>
@@ -92,7 +92,7 @@ export const Hero: React.FC = () => {
           </div>
 
           {/* Right Column: Visual Card with Priority Next/Image & Floating Glassmorphic Badges */}
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6 animate-fade-in-up-delay">
             <div className="relative rounded-3xl p-2 bg-gradient-to-br from-white/15 to-white/5 border border-white/15 shadow-2xl">
               <div className="relative overflow-hidden rounded-2xl aspect-[4/3] bg-slate-900">
                 <Image
@@ -134,7 +134,7 @@ export const Hero: React.FC = () => {
                       100% Gas Leak Check Included
                     </p>
                     <p className="text-[11px] text-[#475569]">
-                      30-Day Written Service Warranty
+                      Certified Multi-Brand Technicians
                     </p>
                   </div>
                 </div>

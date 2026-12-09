@@ -1,7 +1,8 @@
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
-import { Snowflake, Phone, MessageCircle, MapPin, Clock, Mail } from 'lucide-react';
-import { ALL_15_SERVICES, LOCALITIES, SITE_CONFIG, buildWhatsAppUrl } from '@/data/siteData';
+import { Phone, MessageCircle, MapPin, Clock, Mail } from 'lucide-react';
+import { ALL_15_SERVICES, SITE_CONFIG, buildWhatsAppUrl } from '@/data/siteData';
 
 export const Footer: React.FC = () => {
   const whatsappFooterUrl = buildWhatsAppUrl(
@@ -15,8 +16,14 @@ export const Footer: React.FC = () => {
           {/* Brand Summary */}
           <div className="lg:col-span-4 space-y-4">
             <Link href="/" className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0EA5E9] to-[#0284C7] flex items-center justify-center text-white">
-                <Snowflake className="w-5 h-5" />
+              <div className="w-14 h-10 rounded-xl bg-black border border-white/15 overflow-hidden flex items-center justify-center shrink-0">
+                <Image
+                  src="/my logo.png"
+                  alt="AC Repair Kakinada Logo"
+                  width={112}
+                  height={80}
+                  className="w-full h-full object-contain"
+                />
               </div>
               <div>
                 <span className="block text-lg font-extrabold text-white tracking-tight">
@@ -30,15 +37,16 @@ export const Footer: React.FC = () => {
             <p className="text-sm text-slate-400 leading-relaxed">
               Kakinada&apos;s trusted residential and commercial air conditioning &amp; HVAC
               partner. Certified multi-brand repair, foam-jet cleaning, vacuum-tested
-              installation, and annual maintenance contracts.
+              installation, and annual maintenance contracts all over Kakinada.
             </p>
             <div className="flex flex-wrap gap-2.5 pt-2">
               <a
                 href={SITE_CONFIG.phoneHref}
+                aria-label="Call AC Repair Kakinada"
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0EA5E9] hover:bg-[#0284C7] text-white text-xs font-bold transition-colors"
               >
                 <Phone className="w-3.5 h-3.5" />
-                <span>{SITE_CONFIG.phoneDisplay}</span>
+                <span>Call Now</span>
               </a>
               <a
                 href={whatsappFooterUrl}
@@ -52,7 +60,7 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* Quick Links & Areas */}
+          {/* Quick Links */}
           <div className="lg:col-span-2 space-y-3">
             <h3 className="text-sm font-bold text-white uppercase tracking-wider">Quick Links</h3>
             <ul className="space-y-2 text-sm">
@@ -73,7 +81,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link href="/#areas" className="hover:text-[#38BDF8] transition-colors">
-                  Service Areas
+                  Service Coverage
                 </Link>
               </li>
               <li>
@@ -84,6 +92,11 @@ export const Footer: React.FC = () => {
               <li>
                 <Link href="/faq" className="hover:text-[#38BDF8] transition-colors">
                   FAQ
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-[#38BDF8] transition-colors">
+                  Contact Us
                 </Link>
               </li>
             </ul>
@@ -108,18 +121,15 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Service Hub & Kakinada Areas */}
+          {/* Service Coverage & Hours */}
           <div className="lg:col-span-3 space-y-4">
             <h3 className="text-sm font-bold text-white uppercase tracking-wider">
-              Kakinada Service Hub
+              Service Coverage
             </h3>
             <div className="space-y-2.5 text-sm text-slate-400">
               <p className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#14B8A6] shrink-0 mt-1" />
-                <span>
-                  {SITE_CONFIG.hubAddress.streetAddress}, {SITE_CONFIG.hubAddress.locality},{' '}
-                  {SITE_CONFIG.hubAddress.region} {SITE_CONFIG.hubAddress.postalCode}
-                </span>
+                <span>{SITE_CONFIG.serviceCoverage}</span>
               </p>
               <p className="flex items-center gap-2.5">
                 <Clock className="w-4 h-4 text-[#38BDF8] shrink-0" />
@@ -135,21 +145,6 @@ export const Footer: React.FC = () => {
                 </a>
               </p>
             </div>
-
-            <div className="pt-2">
-              <p className="text-xs font-semibold text-white mb-2">Kakinada Service Zones:</p>
-              <div className="flex flex-wrap gap-1.5">
-                {LOCALITIES.slice(0, 8).map((loc) => (
-                  <Link
-                    key={loc.slug}
-                    href={`/areas/${loc.slug}`}
-                    className="text-[11px] px-2 py-0.5 rounded-md bg-white/5 hover:bg-white/15 text-slate-300 transition-colors"
-                  >
-                    {loc.name}
-                  </Link>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
 
@@ -158,7 +153,7 @@ export const Footer: React.FC = () => {
             &copy; {new Date().getFullYear()} {SITE_CONFIG.brandName} ({SITE_CONFIG.domainDisplay}).
             All rights reserved.
           </p>
-          <p>Serving Kakinada, Andhra Pradesh • Residential &amp; Commercial HVAC</p>
+          <p>Serving All Over Kakinada, Andhra Pradesh • Residential &amp; Commercial HVAC</p>
         </div>
       </div>
     </footer>

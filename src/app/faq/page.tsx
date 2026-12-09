@@ -4,12 +4,13 @@ import { ArrowRight, MessageCircle, Phone } from 'lucide-react';
 import { FAQS, SITE_CONFIG, buildWhatsAppUrl } from '@/data/siteData';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { JsonLd } from '@/components/JsonLd';
+import { Reveal } from '@/components/Reveal';
 import { buildBreadcrumbSchema, buildFaqSchema } from '@/lib/schema';
 
 export const metadata: Metadata = {
   title: 'AC Repair & HVAC FAQ — Kakinada',
   description:
-    'Answers to common questions about AC gas refilling, water leakage fixes, AC installation, Annual Maintenance Contracts (AMC), and 30-day repair warranties in Kakinada.',
+    'Answers to common questions about AC gas refilling, water leakage fixes, AC installation, Annual Maintenance Contracts (AMC), and supported AC brands in Kakinada.',
   alternates: {
     canonical: `${SITE_CONFIG.siteUrl}/faq`,
   },
@@ -46,14 +47,16 @@ export default function FaqPage() {
           </h1>
           <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">
             Clear answers on refrigerant gas refills, indoor water dripping, installation process,
-            annual maintenance contracts, and our 30-day warranty across Kakinada.
+            annual maintenance contracts, and supported AC brands across Kakinada.
           </p>
         </div>
       </section>
 
       <section className="py-14 sm:py-20 bg-[#F8FAFC]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <FaqAccordion items={FAQS} />
+          <Reveal>
+            <FaqAccordion items={FAQS} />
+          </Reveal>
 
           <div className="rounded-3xl bg-[#0B192C] text-white p-7 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div>

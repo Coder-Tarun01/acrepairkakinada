@@ -40,3 +40,34 @@
 .animate-marquee:hover {
   animation-play-state: paused;
 }
+
+@keyframes fadeInUpFast {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUpFast 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in-up-delay {
+  animation: fadeInUpFast 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-fade-in-up,
+  .animate-fade-in-up-delay {
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

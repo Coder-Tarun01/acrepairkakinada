@@ -1,6 +1,7 @@
 import React from 'react';
 import { Clock, BadgeCheck, ShieldCheck, Sparkles } from 'lucide-react';
 import { VALUE_PROPS } from '@/data/siteData';
+import { Reveal } from '@/components/Reveal';
 
 const ICONS = [Clock, BadgeCheck, ShieldCheck, Sparkles];
 
@@ -25,21 +26,20 @@ export const WhyChooseUs: React.FC = () => {
           {VALUE_PROPS.map((item, idx) => {
             const Icon = ICONS[idx];
             return (
-              <div
-                key={item.title}
-                className="relative rounded-2xl bg-[#F8FAFC] border border-slate-200/80 p-6 hover:bg-white hover:shadow-lg hover:border-[#0EA5E9]/40 transition-all duration-300"
-              >
-                <div className="flex items-center justify-between mb-5">
-                  <div className="w-12 h-12 rounded-xl bg-[#0B192C] text-[#38BDF8] flex items-center justify-center shadow-sm">
-                    <Icon className="w-6 h-6" />
+              <Reveal key={item.title} delayMs={idx * 60}>
+                <div className="h-full relative rounded-2xl bg-[#F8FAFC] border border-slate-200/80 p-6 hover:bg-white hover:shadow-lg hover:-translate-y-1 hover:border-[#0EA5E9]/40 transition-all duration-300">
+                  <div className="flex items-center justify-between mb-5">
+                    <div className="w-12 h-12 rounded-xl bg-[#0B192C] text-[#38BDF8] flex items-center justify-center shadow-sm">
+                      <Icon className="w-6 h-6" />
+                    </div>
+                    <span className="px-2.5 py-1 rounded-lg bg-[#0284C7]/10 text-[#0284C7] text-xs font-extrabold">
+                      {item.metric}
+                    </span>
                   </div>
-                  <span className="px-2.5 py-1 rounded-lg bg-[#0284C7]/10 text-[#0284C7] text-xs font-extrabold">
-                    {item.metric}
-                  </span>
+                  <h3 className="text-lg font-bold text-[#0F172A]">{item.title}</h3>
+                  <p className="mt-2 text-sm text-[#475569] leading-relaxed">{item.description}</p>
                 </div>
-                <h3 className="text-lg font-bold text-[#0F172A]">{item.title}</h3>
-                <p className="mt-2 text-sm text-[#475569] leading-relaxed">{item.description}</p>
-              </div>
+              </Reveal>
             );
           })}
         </div>

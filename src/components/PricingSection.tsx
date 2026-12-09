@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Check, ArrowRight, MessageCircle } from 'lucide-react';
 import { PACKAGE_TIERS, buildWhatsAppUrl } from '@/data/siteData';
+import { Reveal } from '@/components/Reveal';
 
 export const PricingSection: React.FC = () => {
   return (
@@ -21,20 +22,20 @@ export const PricingSection: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
-          {PACKAGE_TIERS.map((tier) => {
+          {PACKAGE_TIERS.map((tier, idx) => {
             const isHighlighted = Boolean(tier.highlighted);
             const whatsappUrl = buildWhatsAppUrl(
               `Hello AC Repair Kakinada! I would like to discuss a quote for ${tier.name}.`
             );
             return (
-              <div
-                key={tier.id}
-                className={`relative rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all ${
-                  isHighlighted
-                    ? 'bg-[#0B192C] text-white shadow-2xl shadow-[#0B192C]/20 border border-[#0EA5E9]/40'
-                    : 'bg-white text-[#0F172A] border border-slate-200 shadow-sm hover:shadow-lg'
-                }`}
-              >
+              <Reveal key={tier.id} delayMs={idx * 70} className="flex">
+                <div
+                  className={`w-full relative rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 ${
+                    isHighlighted
+                      ? 'bg-[#0B192C] text-white shadow-2xl shadow-[#0B192C]/20 border border-[#0EA5E9]/40'
+                      : 'bg-white text-[#0F172A] border border-slate-200 shadow-sm hover:shadow-lg'
+                  }`}
+                >
                 {tier.badge && (
                   <span
                     className={`self-start px-3 py-1 rounded-full text-xs font-bold tracking-wide mb-4 ${
@@ -126,7 +127,8 @@ export const PricingSection: React.FC = () => {
                     <span>Discuss Directly on WhatsApp</span>
                   </a>
                 </div>
-              </div>
+                </div>
+              </Reveal>
             );
           })}
         </div>

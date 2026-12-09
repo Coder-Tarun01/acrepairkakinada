@@ -9,6 +9,8 @@ export interface ServiceItem {
   categoryLabel: string;
   shortDescription: string;
   longDescription: string;
+  image: string;
+  imageAlt: string;
   quoteLabel: string;
   badge?: string;
   keywords: string[];
@@ -26,17 +28,6 @@ export interface ServiceItem {
     | 'wind'
     | 'filter'
     | 'settings';
-}
-
-export interface LocalityItem {
-  slug: string;
-  name: string;
-  eta: string;
-  landmark: string;
-  pincode: string;
-  intro: string;
-  localNotes: string;
-  nearbyAreas: string[];
 }
 
 export interface FaqItem {
@@ -67,12 +58,11 @@ export const SITE_CONFIG = {
   workingHours: 'Mon–Sun: 7:00 AM – 10:00 PM',
   openingHours24h: { opens: '07:00', closes: '22:00' },
   hubAddress: {
-    streetAddress: 'D.No 12-4-18, Main Road, Near Bhanugudi Junction',
     locality: 'Kakinada',
-    region: 'AP',
-    postalCode: '533003',
+    region: 'Andhra Pradesh',
     country: 'IN',
   },
+  serviceCoverage: 'All Over Kakinada, Andhra Pradesh',
   email: 'support@acrepairkakinada.taruninti.in',
   geo: {
     latitude: 16.9891,
@@ -103,6 +93,8 @@ export const SERVICES: ServiceItem[] = [
       'Complete fault diagnostics for low cooling, water leakage, frozen coils, PCB errors, and compressor breakdowns.',
     longDescription:
       'Our certified technicians provide fast A/C system repair in Kakinada for Split, Window, Inverter, and Tower air conditioners. From coastal salt-air PCB faults and capacitor failures to nitrogen leak testing and refrigerant charging, we restore peak cooling on the first visit.',
+    image: '/images/services/ac-system-repair.jpg',
+    imageAlt: 'Certified technician inspecting a wall-mounted split AC unit in Kakinada with digital diagnostics',
     quoteLabel: 'Discuss Directly',
     badge: 'Most Requested',
     keywords: ['cooling', 'water leak', 'pcb', 'compressor', 'split ac', 'window ac', 'gas'],
@@ -111,7 +103,7 @@ export const SERVICES: ServiceItem[] = [
       'Compressor ampere draw & capacitor health testing',
       'Nitrogen/soap gas leak inspection and flare joint tightening',
       'Indoor drain tray & condensate line unblocking',
-      '30-day written service warranty on workmanship',
+      'Post-repair cooling temperature & airflow verification',
     ],
     commonIssues: [
       'AC running but blowing warm or humid air',
@@ -132,6 +124,8 @@ export const SERVICES: ServiceItem[] = [
       'Specialized diagnostics and restoration for commercial cassette units, VRV/VRF systems, and central HVAC plants.',
     longDescription:
       'Commercial clinics, offices, showrooms, and restaurants across Kakinada rely on uninterrupted cooling. Our HVAC repair specialists service ductable splits, ceiling cassettes, VRV/VRF multi-zone systems, and packaged air conditioning plants with minimal downtime.',
+    image: '/images/services/hvac-repair.jpg',
+    imageAlt: 'HVAC engineer inspecting a commercial ceiling cassette air conditioning unit in Kakinada',
     quoteLabel: 'Discuss Directly',
     keywords: ['commercial', 'central hvac', 'cassette', 'vrf', 'vrv', 'chiller', 'ductable'],
     whatsIncluded: [
@@ -159,6 +153,8 @@ export const SERVICES: ServiceItem[] = [
       'Precision troubleshooting for heat pumps, reverse-cycle hot & cold ACs, thermostats, and defrost sensor faults.',
     longDescription:
       'We diagnose and repair residential and commercial heating systems in Kakinada, including hot-and-cold inverter ACs, commercial heat pumps, reversing valves, and climate-control thermostats so your equipment switches cleanly between cooling and heating modes.',
+    image: '/images/services/heating-system-repair.jpg',
+    imageAlt: 'Technician calibrating a digital climate thermostat for reverse-cycle heating repair in Kakinada',
     quoteLabel: 'Discuss Directly',
     keywords: ['heat pump', 'reverse cycle', 'thermostat', 'hot and cold', 'heating'],
     whatsIncluded: [
@@ -186,6 +182,8 @@ export const SERVICES: ServiceItem[] = [
       'Precision Split, Window, Inverter & Tower AC mounting with spirit-level alignment, copper piping, and vacuuming.',
     longDescription:
       'Whether you need residential Split A/C installation, Window AC installation, or multi-unit commercial installation in Kakinada, our team follows manufacturer-mandated vacuum purging, torque-tightened copper flare joints, and proper drainage slopes for maximum compressor longevity.',
+    image: '/images/services/ac-installation.jpg',
+    imageAlt: 'Technicians installing a matte-white split inverter AC unit using a precision spirit level in Kakinada',
     quoteLabel: 'Discuss Directly',
     badge: 'Vacuum Tested',
     keywords: [
@@ -222,6 +220,8 @@ export const SERVICES: ServiceItem[] = [
       'Zero-loss refrigerant pump-down and damage-free indoor/outdoor unmounting for home or office shifting.',
     longDescription:
       'Moving homes or renovating offices in Kakinada? Our A/C system dismantlement service safely locks all refrigerant gas back into the outdoor condenser via controlled pump-down before disconnecting copper lines, electrical wiring, and wall brackets without damaging walls or coils.',
+    image: '/images/services/ac-system-dismantlement.jpg',
+    imageAlt: 'Technician performing refrigerant pump-down with manifold gauges prior to AC dismantlement in Kakinada',
     quoteLabel: 'Discuss Directly',
     keywords: ['uninstallation', 'shifting', 'pump down', 'unmounting', 'relocation'],
     whatsIncluded: [
@@ -247,6 +247,8 @@ export const SERVICES: ServiceItem[] = [
       'End-to-end residential and commercial climate control and heat pump setup engineered for year-round comfort.',
     longDescription:
       'From hot-and-cold inverter climate systems to commercial water/air heat pumps in Kakinada, our installation engineers handle load sizing, insulated piping, dedicated electrical protection, and commissioning tests.',
+    image: '/images/services/heating-system-installation.jpg',
+    imageAlt: 'Modern residential outdoor inverter heat pump unit neatly installed on brackets in Kakinada',
     quoteLabel: 'Discuss Directly',
     keywords: ['climate control', 'heat pump setup', 'all-weather', 'commercial'],
     whatsIncluded: [
@@ -272,6 +274,8 @@ export const SERVICES: ServiceItem[] = [
       'Preventive seasonal tune-ups, ampere checks, and Annual Maintenance Contracts (AMC) to lower electricity bills.',
     longDescription:
       'Kakinada’s coastal humidity and salt air accelerate coil oxidation and dust buildup. Regular A/C system maintenance keeps evaporator and condenser coils spotless, lowers compressor power draw, and prevents mid-summer breakdowns.',
+    image: '/images/services/ac-system-maintenance.jpg',
+    imageAlt: 'Technician running preventive AC maintenance checks with a clamp meter in Kakinada',
     quoteLabel: 'Discuss Directly',
     badge: 'Saves Power',
     keywords: ['amc', 'tune-up', 'preventive', 'ampere', 'annual'],
@@ -298,6 +302,8 @@ export const SERVICES: ServiceItem[] = [
       'Scheduled preventive maintenance for commercial VRV/VRF, ducted, and cassette HVAC networks in Kakinada.',
     longDescription:
       'Designed for hospitals, IT offices, hotels, and retail showrooms in Kakinada, our HVAC system maintenance program keeps multi-zone climate plants compliant, quiet, and energy-efficient year-round.',
+    image: '/images/services/hvac-system-maintenance.jpg',
+    imageAlt: 'Commercial VRV and VRF HVAC rooftop units undergoing scheduled maintenance inspection in Kakinada',
     quoteLabel: 'Discuss Directly',
     keywords: ['hvac maintenance', 'commercial amc', 'cassette', 'ductable', 'vrv'],
     whatsIncluded: [
@@ -323,6 +329,8 @@ export const SERVICES: ServiceItem[] = [
       'Mess-free foam-jet high-pressure wash with protective jacket for indoor evaporator coils, blower, and drain tray.',
     longDescription:
       'Our flagship A/C services & deep cleaning package uses a waterproof indoor service jacket and high-pressure foam-jet pump to strip away trapped dust, mold, and coastal grime from blower wheels and cooling fins—boosting airflow and cooling speed.',
+    image: '/images/services/ac-services-cleaning.jpg',
+    imageAlt: 'Technician performing mess-free foam-jet AC deep cleaning with waterproof service jacket in Kakinada',
     quoteLabel: 'Discuss Directly',
     badge: 'Best Seller',
     keywords: [
@@ -358,6 +366,8 @@ export const SERVICES: ServiceItem[] = [
       'Deep sanitization of air vents, louvers, and ducting to remove mold, coastal salt buildup, and stale odors.',
     longDescription:
       'Dust, allergens, and coastal moisture settle deep inside AC vents, plenums, and supply ducts. Our A/C system vent cleaning service sanitizes every vent path and grille so your family or staff breathe crisp, odor-free air.',
+    image: '/images/services/ac-system-vent-cleaning.jpg',
+    imageAlt: 'Technician sanitizing architectural ceiling AC air vents and louvers in Kakinada',
     quoteLabel: 'Discuss Directly',
     keywords: ['duct sanitization', 'airflow', 'smell', 'mold', 'vent', 'coastal'],
     whatsIncluded: [
@@ -383,6 +393,8 @@ export const SERVICES: ServiceItem[] = [
       'Genuine anti-dust, PM2.5 HEPA, and activated carbon filter replacements for cleaner indoor breathing air.',
     longDescription:
       'Torn mesh filters or saturated PM2.5/carbon cartridges restrict airflow and let fine dust coat your evaporator coil. We supply and fit exact-size OEM and upgraded anti-dust, HEPA, and activated carbon filters for all major AC brands in Kakinada.',
+    image: '/images/services/ac-filter-replacement.jpg',
+    imageAlt: 'Technician fitting a clean pleated HEPA anti-dust filter into a split AC unit in Kakinada',
     quoteLabel: 'Discuss Directly',
     keywords: ['hepa', 'carbon filter', 'anti-dust', 'air quality', 'mesh'],
     whatsIncluded: [
@@ -393,7 +405,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     commonIssues: [
       'Cracked or warped indoor mesh screens letting dust into coils',
-      'Heavy traffic dust near Bhanugudi or Samalkot Road homes',
+      'Heavy road dust and coastal humidity across Kakinada homes',
     ],
     iconName: 'filter',
   },
@@ -408,6 +420,8 @@ export const SERVICES: ServiceItem[] = [
       'Annual safety inspection, coil calibration, and electrical load testing for reliable heating efficiency.',
     longDescription:
       'Keep your heat pump or dual-climate heating system operating safely and efficiently with scheduled electrical load checks, sensor calibration, coil cleaning, and safety limit verification across Kakinada.',
+    image: '/images/services/heating-system-maintenance.jpg',
+    imageAlt: 'HVAC engineer conducting thermal inspection and annual heating system maintenance in Kakinada',
     quoteLabel: 'Discuss Directly',
     keywords: ['annual check', 'safety', 'calibration', 'heating tune-up'],
     whatsIncluded: [
@@ -462,7 +476,7 @@ export const VALUE_PROPS = [
   {
     title: '60-Minute Express Response',
     description:
-      'Dedicated mobile service teams stationed across Bhanugudi, Sarpavaram, and Jagannaickpur reach your doorstep fast.',
+      'Dedicated mobile service teams operating all over Kakinada reach your doorstep fast.',
     metric: '< 60 Mins',
   },
   {
@@ -472,10 +486,10 @@ export const VALUE_PROPS = [
     metric: 'Direct Quote',
   },
   {
-    title: '30-Day Service Warranty',
+    title: 'Genuine OEM Spare Parts',
     description:
-      'Every repair, PCB fix, and refrigerant gas charge is backed by our written 30-day no-questions-asked warranty.',
-    metric: '30 Days',
+      'We use brand-approved capacitors, copper piping, sensors, and refrigerants for reliable, long-lasting cooling performance.',
+    metric: '100% Genuine',
   },
   {
     title: 'Foam-Jet Deep Cleaning Tech',
@@ -515,7 +529,7 @@ export const PACKAGE_TIERS: PackageTier[] = [
       'Spirit-level indoor bracket & outdoor mounting',
       'Vacuum pump air purging on every installation',
       'Copper flare joint & gas leak pressure test',
-      '30-day installation workmanship warranty',
+      'Complete post-installation cooling & drainage check',
     ],
   },
   {
@@ -536,138 +550,26 @@ export const PACKAGE_TIERS: PackageTier[] = [
   },
 ];
 
-export const LOCALITIES: LocalityItem[] = [
+export const KAKINADA_COVERAGE_HIGHLIGHTS = [
   {
-    slug: 'turangi',
-    name: 'Turangi',
-    eta: '35 mins',
-    landmark: 'Bypass & Residential Layouts',
-    pincode: '533016',
-    intro:
-      'Fast doorstep AC repair, foam-jet cleaning, and Split AC installation across Turangi, Yanam Road layouts, and gated residential communities.',
-    localNotes:
-      'Our mobile dispatch van covers Turangi Bypass and surrounding colonies daily with complete R32/R410A gas charging kits and spare capacitors.',
-    nearbyAreas: ['Jagannaickpur', 'Indrapalem', 'Bhanugudi'],
+    title: 'Residential Homes & Apartments',
+    description:
+      'Doorstep Split, Window, and Inverter AC repair, foam-jet cleaning, and installation all over Kakinada.',
   },
   {
-    slug: 'bhanugudi',
-    name: 'Bhanugudi',
-    eta: '20 mins',
-    landmark: 'Bhanugudi Junction Central Dispatch Hub',
-    pincode: '533003',
-    intro:
-      'Located right near Bhanugudi Junction, we offer the fastest 20-minute AC repair Kakinada response for apartments, clinics, and commercial offices.',
-    localNotes:
-      'Priority same-hour arrival for emergency cooling failures, inverter PCB repairs, and commercial cassette HVAC servicing around Bhanugudi.',
-    nearbyAreas: ['Gandhinagar', 'Suryaraopeta', 'Ramanayyapeta'],
+    title: 'Clinics, Offices & Showrooms',
+    description:
+      'Commercial cassette, ductable, and VRV/VRF HVAC troubleshooting and preventive AMC across Kakinada.',
   },
   {
-    slug: 'sarpavaram',
-    name: 'Sarpavaram',
-    eta: '30 mins',
-    landmark: 'Sarpavaram Junction & NFCL Road',
-    pincode: '533005',
-    intro:
-      'Certified AC service in Kakinada for Sarpavaram Junction, NFCL Road apartments, and nearby commercial complexes.',
-    localNotes:
-      'High-demand zone for annual foam-jet coil cleaning, water dripping fixes, and new-home Split & Inverter AC installations.',
-    nearbyAreas: ['Ramanayyapeta', 'Vakalapudi', 'Bhanugudi'],
+    title: 'Coastal & High-Humidity Protection',
+    description:
+      'Anti-corrosion coil cleaning, drain flushing, and nitrogen leak checks tailored for Kakinada weather.',
   },
   {
-    slug: 'jagannaickpur',
-    name: 'Jagannaickpur',
-    eta: '25 mins',
-    landmark: 'Main Road & Bridge Area',
-    pincode: '533002',
-    intro:
-      'Reliable AC repair, anti-corrosion coil maintenance, and window/split AC service throughout Jagannaickpur and coastal canal neighborhoods.',
-    localNotes:
-      'Because Jagannaickpur sits close to coastal salt air, our technicians emphasize protective coil rinsing and flare-nut leak checks.',
-    nearbyAreas: ['Turangi', 'Suryaraopeta', 'Kakinada Port Area'],
-  },
-  {
-    slug: 'ramanayyapeta',
-    name: 'Ramanayyapeta',
-    eta: '25 mins',
-    landmark: 'ADB Road & Suburbs',
-    pincode: '533005',
-    intro:
-      'Same-day AC installation Kakinada, gas leak repairs, and preventive A/C system maintenance across Ramanayyapeta and ADB Road.',
-    localNotes:
-      'Serving individual homes, hostels, and coaching centers with clean foam-jet jacket servicing and vacuum-tested installations.',
-    nearbyAreas: ['Sarpavaram', 'Bhanugudi', 'Samalkot Road'],
-  },
-  {
-    slug: 'vakalapudi',
-    name: 'Vakalapudi',
-    eta: '35 mins',
-    landmark: 'Beach Road & Industrial Corridor',
-    pincode: '533005',
-    intro:
-      'Residential and industrial HVAC repair in Vakalapudi, Beach Road resorts, and coastal industrial offices in Kakinada.',
-    localNotes:
-      'Equipped for both home Split ACs and commercial cassette/ductable HVAC maintenance exposed to coastal humidity.',
-    nearbyAreas: ['Sarpavaram', 'Ramanayyapeta', 'Kakinada Port Area'],
-  },
-  {
-    slug: 'gandhinagar',
-    name: 'Gandhinagar',
-    eta: '20 mins',
-    landmark: 'Gandhinagar Park & Residential Streets',
-    pincode: '533004',
-    intro:
-      'Premium doorstep AC repair, vent sanitization, and HEPA filter replacement for homes and clinics in Gandhinagar, Kakinada.',
-    localNotes:
-      'Mess-free indoor waterproof jacket cleaning keeps bedroom walls and wooden furniture spotless during service.',
-    nearbyAreas: ['Bhanugudi', 'Suryaraopeta', 'Ramanayyapeta'],
-  },
-  {
-    slug: 'indrapalem',
-    name: 'Indrapalem',
-    eta: '35 mins',
-    landmark: 'Canal Road & Residential Layouts',
-    pincode: '533006',
-    intro:
-      'Affordable, dependable AC servicing, dismantlement for house shifting, and cooling repairs across Indrapalem, Kakinada.',
-    localNotes:
-      'Zero-loss refrigerant pump-down and same-day re-installation support for families moving within or out of Indrapalem.',
-    nearbyAreas: ['Turangi', 'Samalkot Road', 'Jagannaickpur'],
-  },
-  {
-    slug: 'suryaraopeta',
-    name: 'Suryaraopeta',
-    eta: '25 mins',
-    landmark: 'Main Market & Clinics',
-    pincode: '533001',
-    intro:
-      'Fast commercial and residential AC repair in Suryaraopeta for medical clinics, jewelry stores, offices, and residences.',
-    localNotes:
-      'Flexible early-morning and late-evening technician slots to avoid interrupting business hours.',
-    nearbyAreas: ['Bhanugudi', 'Gandhinagar', 'Jagannaickpur'],
-  },
-  {
-    slug: 'samalkot-road',
-    name: 'Samalkot Road',
-    eta: '40 mins',
-    landmark: 'Highway Commercial Zone',
-    pincode: '533005',
-    intro:
-      'Dedicated AC & commercial HVAC repair, filter replacement, and maintenance along Samalkot Road and nearby commercial hubs.',
-    localNotes:
-      'Recommended quarterly filter cleaning and vent sanitization for properties located along busy highway corridors.',
-    nearbyAreas: ['Ramanayyapeta', 'Sarpavaram', 'Indrapalem'],
-  },
-  {
-    slug: 'kakinada-port-area',
-    name: 'Kakinada Port Area',
-    eta: '40 mins',
-    landmark: 'Port & Marine Offices',
-    pincode: '533007',
-    intro:
-      'Heavy-duty HVAC repair, commercial system maintenance, and corrosion-resistant AC servicing near Kakinada Port Area.',
-    localNotes:
-      'Specialized diagnostics for marine offices, port warehouses, and coastal staff quarters.',
-    nearbyAreas: ['Jagannaickpur', 'Vakalapudi', 'Suryaraopeta'],
+    title: 'All Over Kakinada Dispatch',
+    description:
+      'Mobile technician vans covering every residential colony, commercial road, and suburb in Kakinada.',
   },
 ];
 
@@ -693,9 +595,9 @@ export const FAQS: FaqItem[] = [
       'Our AMC covers 2 scheduled Foam-Jet deep services per year, zero visiting fees on breakdown calls, priority 2-hour dispatch during peak summer, and preferred rates on spare parts or refrigerant top-ups. Discuss directly with our coordinator to customize an AMC plan for your home, clinic, or office.',
   },
   {
-    question: 'Do you provide a warranty on AC repairs and spare parts?',
+    question: 'Which AC brands and models do you repair and install in Kakinada?',
     answer:
-      'Yes! Every repair, PCB fix, capacitor replacement, and gas charging service includes a 30-day service warranty. If the exact issue recurs within 30 days, our technician visits and resolves it with zero visiting or labor charges.',
+      'We service and install all major residential and commercial brands in Kakinada, including LG, Daikin, Voltas, Samsung, Lloyd, Blue Star, Carrier, Hitachi, Mitsubishi Electric, Whirlpool, O General, and Panasonic—covering Split, Inverter, Window, Cassette, Tower, and Central HVAC systems.',
   },
 ];
 
@@ -714,8 +616,4 @@ export const TIME_SLOTS = [
 
 export function getServiceBySlug(slug: string): ServiceItem | undefined {
   return SERVICES.find((s) => s.slug === slug);
-}
-
-export function getLocalityBySlug(slug: string): LocalityItem | undefined {
-  return LOCALITIES.find((l) => l.slug === slug);
 }

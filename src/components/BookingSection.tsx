@@ -13,11 +13,11 @@ import {
 import {
   AC_TYPES,
   ALL_15_SERVICES,
-  LOCALITIES,
   SITE_CONFIG,
   TIME_SLOTS,
   buildWhatsAppUrl,
 } from '@/data/siteData';
+import { Reveal } from '@/components/Reveal';
 
 interface BookingSectionProps {
   defaultService?: string;
@@ -45,7 +45,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
 }) => {
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
-  const [area, setArea] = useState(defaultArea || LOCALITIES[1].name);
+  const [area, setArea] = useState(defaultArea || 'Kakinada');
   const [acType, setAcType] = useState<string>(AC_TYPES[0]);
   const [service, setService] = useState(defaultService || ALL_15_SERVICES[5].label);
   const [timeSlot, setTimeSlot] = useState<string>(TIME_SLOTS[0]);
@@ -119,7 +119,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
       refId ? `Ref ID: ${refId}` : null,
       `Name: ${fullName.trim()}`,
       `Phone: +91 ${cleanPhone}`,
-      `Locality: ${area}, Kakinada`,
+      `Location: ${area.trim() || 'All Over Kakinada'}, Kakinada`,
       `AC Type: ${acType}`,
       `Service Needed: ${service}`,
       `Preferred Slot: ${timeSlot}`,
@@ -137,7 +137,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
       referenceId: `ARK-KKD-${randomCode}`,
       fullName: fullName.trim(),
       phone: `+91 ${cleanPhone}`,
-      area,
+      area: area.trim() || 'Kakinada',
       acType,
       service,
       timeSlot,
@@ -205,9 +205,10 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                   <p className="text-xs text-slate-300">Prefer speaking directly?</p>
                   <a
                     href={SITE_CONFIG.phoneHref}
-                    className="text-base font-extrabold text-white hover:text-[#38BDF8] transition-colors"
+                    aria-label="Call AC Repair Kakinada Dispatch"
+                    className="inline-flex items-center gap-2 text-base font-extrabold text-white hover:text-[#38BDF8] transition-colors"
                   >
-                    Call Dispatch: {SITE_CONFIG.phoneDisplay}
+                    <span>Call Dispatch Now</span>
                   </a>
                 </div>
               </div>
@@ -216,7 +217,8 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
 
           {/* Right Form Card */}
           <div className="lg:col-span-7">
-            <div className="bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-200/60 p-6 sm:p-8 lg:p-10">
+            <Reveal delayMs={60}>
+              <div className="bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-200/60 p-6 sm:p-8 lg:p-10">
               {confirmed ? (
                 <div className="text-center py-6 space-y-5">
                   <div className="w-16 h-16 rounded-2xl bg-[#14B8A6]/15 text-[#0F766E] flex items-center justify-center mx-auto">
@@ -331,7 +333,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                             setPhone(e.target.value);
                             if (errors.phone) setErrors((p) => ({ ...p, phone: undefined }));
                           }}
-                          placeholder="98480 12345"
+                          placeholder="Enter 10-digit mobile"
                           className={`w-full pl-12 pr-4 py-3 rounded-xl bg-[#F8FAFC] border text-sm text-[#0F172A] focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#0EA5E9]/30 ${
                             errors.phone
                               ? 'border-red-400 focus:border-red-500'
@@ -354,21 +356,16 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                         htmlFor="booking-area"
                         className="block text-xs font-bold uppercase tracking-wider text-[#0F172A] mb-1.5"
                       >
-                        Area / Locality in Kakinada
+                        Location in Kakinada
                       </label>
-                      <select
+                      <input
                         id="booking-area"
+                        type="text"
                         value={area}
                         onChange={(e) => setArea(e.target.value)}
+                        placeholder="Enter your location in Kakinada"
                         className="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border border-slate-200 text-sm text-[#0F172A] focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]"
-                      >
-                        {LOCALITIES.map((loc) => (
-                          <option key={loc.slug} value={loc.name}>
-                            {loc.name}
-                          </option>
-                        ))}
-                        <option value="Other Area in Kakinada">Other Area in Kakinada</option>
-                      </select>
+                      />
                     </div>
 
                     <div>
@@ -457,7 +454,8 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                   </div>
                 </form>
               )}
-            </div>
+              </div>
+            </Reveal>
           </div>
         </div>
       </div>

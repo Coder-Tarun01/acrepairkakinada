@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { LOCALITIES, SERVICES, SITE_CONFIG } from '@/data/siteData';
+import { SERVICES, SITE_CONFIG } from '@/data/siteData';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -23,6 +23,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.7,
     },
+    {
+      url: `${SITE_CONFIG.siteUrl}/contact`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
   ];
 
   const serviceRoutes: MetadataRoute.Sitemap = SERVICES.map((service) => ({
@@ -32,12 +38,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  const localityRoutes: MetadataRoute.Sitemap = LOCALITIES.map((area) => ({
-    url: `${SITE_CONFIG.siteUrl}/areas/${area.slug}`,
-    lastModified: now,
-    changeFrequency: 'weekly',
-    priority: 0.85,
-  }));
-
-  return [...staticRoutes, ...serviceRoutes, ...localityRoutes];
+  return [...staticRoutes, ...serviceRoutes];
 }

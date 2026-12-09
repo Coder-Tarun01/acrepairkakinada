@@ -1,14 +1,16 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, Phone, MessageCircle } from 'lucide-react';
 import {
   ALL_15_SERVICES,
-  LOCALITIES,
+  KAKINADA_COVERAGE_HIGHLIGHTS,
   SERVICES,
   SITE_CONFIG,
   buildWhatsAppUrl,
 } from '@/data/siteData';
 import { JsonLd } from '@/components/JsonLd';
+import { Reveal } from '@/components/Reveal';
 import { buildBreadcrumbSchema } from '@/lib/schema';
 
 export const metadata: Metadata = {
@@ -75,10 +77,11 @@ export default function ServicesCatalogPage() {
           <div className="mt-7 flex flex-wrap gap-3">
             <a
               href={SITE_CONFIG.phoneHref}
+              aria-label="Call AC Repair Kakinada"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0EA5E9] hover:bg-[#0284C7] text-white text-sm font-bold transition-colors"
             >
               <Phone className="w-4 h-4" />
-              <span>Call {SITE_CONFIG.phoneDisplay}</span>
+              <span>Call Now</span>
             </a>
             <a
               href={whatsappUrl}
@@ -106,36 +109,49 @@ export default function ServicesCatalogPage() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {items.map((service) => (
-                    <article
-                      key={service.slug}
-                      className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:shadow-lg hover:border-[#0EA5E9]/50 transition-all flex flex-col justify-between"
-                    >
+                  {items.map((service, idx) => (
+                    <Reveal key={service.slug} delayMs={Math.min(idx * 50, 200)} className="flex">
+                      <article className="w-full group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg hover:-translate-y-1 hover:border-[#0EA5E9]/50 transition-all duration-300 flex flex-col justify-between">
                       <div>
-                        <div className="flex items-center justify-between gap-2 mb-3">
-                          <span className="px-2.5 py-1 rounded-lg bg-[#14B8A6]/10 text-[#0F766E] text-xs font-bold">
-                            {service.quoteLabel}
-                          </span>
+                        <Link
+                          href={`/services/${service.slug}`}
+                          className="relative block aspect-[4/3] w-full overflow-hidden bg-slate-100"
+                        >
+                          <Image
+                            src={service.image}
+                            alt={service.imageAlt}
+                            width={800}
+                            height={600}
+                            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                          <div className="absolute top-3 right-3">
+                            <span className="px-2.5 py-1 rounded-lg bg-[#0B192C]/85 backdrop-blur-xs text-[#14B8A6] text-xs font-bold border border-white/15">
+                              {service.quoteLabel}
+                            </span>
+                          </div>
                           {service.badge && (
-                            <span className="text-xs font-semibold text-[#0284C7]">
+                            <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-[#0EA5E9] text-white text-[11px] font-bold">
                               {service.badge}
                             </span>
                           )}
+                        </Link>
+                        <div className="p-6 pb-0">
+                          <h3 className="text-xl font-bold text-[#0F172A]">
+                            <Link
+                              href={`/services/${service.slug}`}
+                              className="hover:text-[#0284C7] transition-colors"
+                            >
+                              {service.title}
+                            </Link>
+                          </h3>
+                          <p className="mt-2 text-sm text-[#475569] leading-relaxed">
+                            {service.longDescription}
+                          </p>
                         </div>
-                        <h3 className="text-xl font-bold text-[#0F172A]">
-                          <Link
-                            href={`/services/${service.slug}`}
-                            className="hover:text-[#0284C7] transition-colors"
-                          >
-                            {service.title}
-                          </Link>
-                        </h3>
-                        <p className="mt-2 text-sm text-[#475569] leading-relaxed">
-                          {service.longDescription}
-                        </p>
                       </div>
 
-                      <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                      <div className="p-6 pt-4 mt-5 border-t border-slate-100 flex items-center justify-between gap-3">
                         <Link
                           href={`/services/${service.slug}`}
                           className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0284C7] hover:underline"
@@ -150,7 +166,8 @@ export default function ServicesCatalogPage() {
                           Book Now
                         </Link>
                       </div>
-                    </article>
+                      </article>
+                    </Reveal>
                   ))}
                 </div>
               </div>
@@ -183,21 +200,21 @@ export default function ServicesCatalogPage() {
 
           <div>
             <h2 className="text-2xl font-extrabold text-[#0F172A] mb-4">
-              Kakinada Localities Covered
+              Available All Over Kakinada
             </h2>
             <p className="text-sm text-[#475569] mb-4">
-              All 15 services above are available with doorstep technician dispatch across every
-              Kakinada neighborhood:
+              All 15 services above are available with fast doorstep technician dispatch all over
+              Kakinada, Andhra Pradesh:
             </p>
-            <div className="flex flex-wrap gap-2.5">
-              {LOCALITIES.map((loc) => (
-                <Link
-                  key={loc.slug}
-                  href={`/areas/${loc.slug}`}
-                  className="px-3.5 py-2 rounded-xl border border-slate-200 bg-[#F8FAFC] hover:border-[#0284C7] text-xs font-bold text-[#0F172A] hover:text-[#0284C7] transition-colors"
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {KAKINADA_COVERAGE_HIGHLIGHTS.map((item) => (
+                <div
+                  key={item.title}
+                  className="p-3.5 rounded-xl border border-slate-200 bg-[#F8FAFC]"
                 >
-                  {loc.name} (~{loc.eta})
-                </Link>
+                  <p className="text-xs font-bold text-[#0F172A]">{item.title}</p>
+                  <p className="mt-1 text-xs text-[#475569]">{item.description}</p>
+                </div>
               ))}
             </div>
           </div>

@@ -1,10 +1,8 @@
 import {
   ALL_15_SERVICES,
   FAQS,
-  LOCALITIES,
   SITE_CONFIG,
   type FaqItem,
-  type LocalityItem,
   type ServiceItem,
 } from '@/data/siteData';
 
@@ -17,16 +15,15 @@ export function buildHvacBusinessSchema() {
     url: SITE_CONFIG.siteUrl,
     telephone: SITE_CONFIG.phoneDisplay,
     email: SITE_CONFIG.email,
+    logo: `${SITE_CONFIG.siteUrl}/my%20logo.png`,
     image: `${SITE_CONFIG.siteUrl}/hero-living-room.jpg`,
     priceRange: 'Discuss Directly (Custom Quote)',
     description:
-      'Certified residential and commercial AC repair, AC installation, foam-jet cleaning, vent sanitization, and HVAC maintenance across Kakinada, Andhra Pradesh.',
+      'Certified residential and commercial AC repair, AC installation, foam-jet cleaning, vent sanitization, and HVAC maintenance all over Kakinada, Andhra Pradesh.',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: SITE_CONFIG.hubAddress.streetAddress,
       addressLocality: SITE_CONFIG.hubAddress.locality,
       addressRegion: SITE_CONFIG.hubAddress.region,
-      postalCode: SITE_CONFIG.hubAddress.postalCode,
       addressCountry: SITE_CONFIG.hubAddress.country,
     },
     geo: {
@@ -34,16 +31,10 @@ export function buildHvacBusinessSchema() {
       latitude: SITE_CONFIG.geo.latitude,
       longitude: SITE_CONFIG.geo.longitude,
     },
-    areaServed: [
-      {
-        '@type': 'City',
-        name: 'Kakinada',
-      },
-      ...LOCALITIES.map((area) => ({
-        '@type': 'Place',
-        name: `${area.name}, Kakinada, Andhra Pradesh`,
-      })),
-    ],
+    areaServed: {
+      '@type': 'City',
+      name: 'Kakinada, Andhra Pradesh',
+    },
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
@@ -62,7 +53,7 @@ export function buildHvacBusinessSchema() {
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'AC, Heating & HVAC Services in Kakinada',
+      name: 'AC, Heating & HVAC Services All Over Kakinada',
       itemListElement: ALL_15_SERVICES.map((srv, index) => ({
         '@type': 'Offer',
         position: index + 1,
@@ -70,7 +61,7 @@ export function buildHvacBusinessSchema() {
           '@type': 'Service',
           name: srv.label,
           url: `${SITE_CONFIG.siteUrl}/services/${srv.slug}`,
-          areaServed: 'Kakinada, Andhra Pradesh',
+          areaServed: 'All Over Kakinada, Andhra Pradesh',
         },
       })),
     },
@@ -89,6 +80,7 @@ export function buildServiceSchema(service: ServiceItem) {
     name: `${service.title} in Kakinada`,
     serviceType: service.title,
     description: service.longDescription,
+    image: `${SITE_CONFIG.siteUrl}${service.image}`,
     url: `${SITE_CONFIG.siteUrl}/services/${service.slug}`,
     provider: {
       '@type': 'HVACBusiness',
@@ -109,27 +101,6 @@ export function buildServiceSchema(service: ServiceItem) {
         priceCurrency: 'INR',
         description: 'Discuss directly on call or WhatsApp for a custom quote',
       },
-    },
-  };
-}
-
-export function buildLocalityServiceSchema(locality: LocalityItem) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: `AC Repair & HVAC Services in ${locality.name}, Kakinada`,
-    serviceType: 'AC Repair, Installation & Maintenance',
-    description: locality.intro,
-    url: `${SITE_CONFIG.siteUrl}/areas/${locality.slug}`,
-    provider: {
-      '@type': 'HVACBusiness',
-      '@id': `${SITE_CONFIG.siteUrl}/#business`,
-      name: SITE_CONFIG.brandName,
-      telephone: SITE_CONFIG.phoneDisplay,
-    },
-    areaServed: {
-      '@type': 'Place',
-      name: `${locality.name}, Kakinada, Andhra Pradesh ${locality.pincode}`,
     },
   };
 }

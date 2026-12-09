@@ -9,6 +9,7 @@ import { ServiceAreas } from '@/components/ServiceAreas';
 import { BookingSection } from '@/components/BookingSection';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { JsonLd } from '@/components/JsonLd';
+import { Reveal } from '@/components/Reveal';
 import { FAQS, SITE_CONFIG } from '@/data/siteData';
 import { buildFaqSchema } from '@/lib/schema';
 import { ArrowRight } from 'lucide-react';
@@ -16,7 +17,7 @@ import { ArrowRight } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'AC Repair Kakinada | AC Service, Installation & HVAC Repair in Kakinada',
   description:
-    'Looking for reliable AC repair Kakinada? Same-day AC service in Kakinada, Split & Window AC installation Kakinada, foam-jet cleaning, and HVAC repair Kakinada with a 30-day warranty.',
+    'Looking for reliable AC repair Kakinada? Same-day AC service in Kakinada, Split & Window AC installation Kakinada, foam-jet cleaning, and HVAC repair Kakinada by certified technicians.',
   alternates: {
     canonical: SITE_CONFIG.siteUrl,
   },
@@ -49,7 +50,9 @@ export default function HomePage() {
             </p>
           </div>
 
-          <FaqAccordion items={FAQS} />
+          <Reveal>
+            <FaqAccordion items={FAQS} />
+          </Reveal>
 
           <div className="mt-8 text-center">
             <Link

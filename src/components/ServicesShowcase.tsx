@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   Search,
@@ -24,6 +25,7 @@ import {
   type ServiceCategory,
   type ServiceItem,
 } from '@/data/siteData';
+import { Reveal } from '@/components/Reveal';
 
 const ICON_MAP: Record<ServiceItem['iconName'], React.ComponentType<{ className?: string }>> = {
   wrench: Wrench,
@@ -141,44 +143,59 @@ export const ServicesShowcase: React.FC = () => {
         {/* Service Cards Grid */}
         {filteredServices.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredServices.map((service) => {
+            {filteredServices.map((service, idx) => {
               const IconComponent = ICON_MAP[service.iconName];
               return (
-                <article
-                  key={service.slug}
-                  className="group bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs hover:shadow-xl hover:shadow-slate-200/60 hover:border-[#0EA5E9]/50 transition-all duration-300 flex flex-col justify-between"
-                >
+                <Reveal key={service.slug} delayMs={Math.min(idx * 45, 225)} className="flex">
+                  <article className="w-full group bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-xl hover:shadow-slate-200/60 hover:-translate-y-1 hover:border-[#0EA5E9]/50 transition-all duration-300 flex flex-col justify-between">
                   <div>
-                    <div className="flex items-start justify-between gap-3 mb-4">
-                      <div className="w-12 h-12 rounded-xl bg-[#0284C7]/10 text-[#0284C7] group-hover:bg-[#0284C7] group-hover:text-white transition-colors flex items-center justify-center shrink-0">
-                        <IconComponent className="w-6 h-6" />
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="relative block aspect-[4/3] w-full overflow-hidden bg-slate-100"
+                    >
+                      <Image
+                        src={service.image}
+                        alt={service.imageAlt}
+                        width={800}
+                        height={600}
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-[#0B192C]/55 via-transparent to-transparent"
+                      />
+                      <div className="absolute top-3 left-3 w-10 h-10 rounded-xl bg-white/95 backdrop-blur-xs text-[#0284C7] shadow-md flex items-center justify-center">
+                        <IconComponent className="w-5 h-5" />
                       </div>
-                      <div className="flex flex-col items-end gap-1.5">
-                        <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#14B8A6]/10 text-[#0F766E] text-xs font-bold">
+                      <div className="absolute top-3 right-3 flex flex-col items-end gap-1">
+                        <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#0B192C]/85 backdrop-blur-xs text-[#14B8A6] text-xs font-bold border border-white/15">
                           {service.quoteLabel}
                         </span>
-                        {service.badge && (
-                          <span className="text-[11px] font-semibold text-[#0284C7]">
-                            {service.badge}
-                          </span>
-                        )}
                       </div>
-                    </div>
+                      {service.badge && (
+                        <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-[#0EA5E9] text-white text-[11px] font-bold shadow-sm">
+                          {service.badge}
+                        </span>
+                      )}
+                    </Link>
 
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
-                      {service.categoryLabel}
-                    </p>
-                    <h3 className="text-lg font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors">
-                      <Link href={`/services/${service.slug}`} className="hover:underline">
-                        {service.title}
-                      </Link>
-                    </h3>
-                    <p className="mt-2 text-sm text-[#475569] leading-relaxed">
-                      {service.shortDescription}
-                    </p>
+                    <div className="p-6 pb-0">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
+                        {service.categoryLabel}
+                      </p>
+                      <h3 className="text-lg font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors">
+                        <Link href={`/services/${service.slug}`} className="hover:underline">
+                          {service.title}
+                        </Link>
+                      </h3>
+                      <p className="mt-2 text-sm text-[#475569] leading-relaxed">
+                        {service.shortDescription}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2.5">
+                  <div className="p-6 pt-4 mt-5 border-t border-slate-100 flex items-center gap-2.5">
                     <button
                       type="button"
                       onClick={() => triggerBookingSelection({ service: service.bookingValue })}
@@ -194,7 +211,8 @@ export const ServicesShowcase: React.FC = () => {
                       Details
                     </Link>
                   </div>
-                </article>
+                  </article>
+                </Reveal>
               );
             })}
           </div>

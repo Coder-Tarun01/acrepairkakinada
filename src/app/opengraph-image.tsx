@@ -57,8 +57,8 @@ export default function OpenGraphImage() {
             AC Repair, Installation &amp; HVAC Services in Kakinada
           </div>
           <div style={{ fontSize: '28px', color: '#CBD5E1', lineHeight: 1.4 }}>
-            Same-day doorstep arrival in 60 mins • Split, Window &amp; Commercial HVAC • 30-Day
-            Service Warranty
+            Same-day doorstep arrival in 60 mins • Split, Window &amp; Commercial HVAC • Genuine
+            Spare Parts
           </div>
         </div>
 

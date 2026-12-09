@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
-import { Menu, X, Phone, MessageCircle, Snowflake, Clock, ShieldCheck } from 'lucide-react';
+import { Menu, X, Phone, MessageCircle, Clock, ShieldCheck } from 'lucide-react';
 import { SITE_CONFIG, buildWhatsAppUrl } from '@/data/siteData';
 
 const NAV_LINKS = [
@@ -11,6 +12,7 @@ const NAV_LINKS = [
   { label: 'Packages & AMC', href: '/#pricing' },
   { label: 'Service Areas', href: '/#areas' },
   { label: 'FAQ', href: '/faq' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 export const Navbar: React.FC = () => {
@@ -38,7 +40,7 @@ export const Navbar: React.FC = () => {
               Same-Day Doorstep AC Service Across Kakinada{' '}
               <span className="hidden sm:inline text-slate-400">|</span>{' '}
               <span className="hidden sm:inline text-[#14B8A6] font-semibold">
-                30-Day Service Warranty
+                Genuine Spare Parts
               </span>
             </span>
           </div>
@@ -58,11 +60,10 @@ export const Navbar: React.FC = () => {
       {/* Sticky Glassmorphic Navbar */}
       <nav
         aria-label="Primary Navigation"
-        className={`transition-all duration-300 ${
-          scrolled
+        className={`transition-all duration-300 ${scrolled
             ? 'bg-white/90 backdrop-blur-md shadow-sm border-b border-slate-200/80'
             : 'bg-white/95 backdrop-blur-sm border-b border-slate-200/60'
-        }`}
+          }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-4">
           {/* Brand Logo */}
@@ -71,8 +72,15 @@ export const Navbar: React.FC = () => {
             className="flex items-center gap-2.5 group focus:outline-none"
             aria-label="AC Repair Kakinada Home"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0284C7] to-[#0B192C] flex items-center justify-center text-white shadow-md shadow-[#0284C7]/20 group-hover:scale-105 transition-transform">
-              <Snowflake className="w-5 h-5 text-[#38BDF8]" strokeWidth={2.2} />
+            <div className="w-14 h-10 rounded-xl bg-black overflow-hidden flex items-center justify-center shadow-md shadow-slate-900/15 ring-1 ring-slate-900/10 group-hover:scale-105 transition-transform shrink-0">
+              <Image
+                src="/my logo.png"
+                alt="AC Repair Kakinada Logo"
+                width={112}
+                height={80}
+                priority
+                className="w-full h-full object-contain"
+              />
             </div>
             <div className="leading-tight">
               <span className="block text-base sm:text-lg font-extrabold tracking-tight text-[#0F172A]">
