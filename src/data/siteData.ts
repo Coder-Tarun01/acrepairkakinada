@@ -573,6 +573,19 @@ export const KAKINADA_COVERAGE_HIGHLIGHTS = [
   },
 ];
 
+export const PARTNER_SERVICES = [
+  {
+    name: 'Washing Machine Repair in Kakinada',
+    url: 'https://washingmachinerepairinkakinada.taruninti.in/',
+    description: 'Front-load, top-load & semi-automatic washing machine repair',
+  },
+  {
+    name: 'Fridge Repair in Kakinada',
+    url: 'https://fridgerepairinkakinada.taruninti.in/',
+    description: 'Single-door, double-door & side-by-side refrigerator repair',
+  },
+];
+
 export const FAQS: FaqItem[] = [
   {
     question: 'How much does AC gas refilling cost in Kakinada?',
