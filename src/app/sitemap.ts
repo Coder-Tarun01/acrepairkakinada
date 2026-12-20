@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { SERVICES, SITE_CONFIG } from '@/data/siteData';
+import { getAllLocalPosts } from '@/lib/blog';
 
 const BASE_URL = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
 
@@ -20,6 +21,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${BASE_URL}/blog`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    {
       url: `${BASE_URL}/faq`,
       lastModified: now,
       changeFrequency: 'monthly',
@@ -32,6 +39,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
   ];
+
+  const blogRoutes: MetadataRoute.Sitemap = getAllLocalPosts().map((post) => {
+    const parsedDate = new Date(post.date);
+    return {
+      url: `${BASE_URL}/blog/${post.slug}`,
+      lastModified: Number.isNaN(parsedDate.getTime()) ? now : parsedDate,
+      changeFrequency: 'monthly',
+      priority: 0.75,
+    };
+  });
 
   const serviceRoutes: MetadataRoute.Sitemap = SERVICES.reduce<MetadataRoute.Sitemap>(
     (acc, service) => {
@@ -58,7 +75,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const seenUrls = new Set<string>();
 
-  return [...staticRoutes, ...serviceRoutes].filter((entry) => {
+  return [...staticRoutes, ...serviceRoutes, ...blogRoutes].filter((entry) => {
     if (
       typeof entry.url !== 'string' ||
       entry.url.trim().length === 0 ||

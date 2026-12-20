@@ -11,7 +11,7 @@ const NAV_LINKS = [
   { label: 'Why Choose Us', href: '/#why-us' },
   { label: 'Packages & AMC', href: '/#pricing' },
   { label: 'Service Areas', href: '/#areas' },
-  { label: 'FAQ', href: '/faq' },
+  { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '/contact' },
 ];
 
@@ -69,7 +69,7 @@ export const Navbar: React.FC = () => {
           {/* Brand Logo */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 group focus:outline-none"
+            className="flex items-center gap-2.5 group focus:outline-none shrink-0"
             aria-label="AC Repair Kakinada Home"
           >
             <div className="w-14 h-10 rounded-xl bg-black overflow-hidden flex items-center justify-center shadow-md shadow-slate-900/15 ring-1 ring-slate-900/10 group-hover:scale-105 transition-transform shrink-0">
@@ -82,7 +82,7 @@ export const Navbar: React.FC = () => {
                 className="w-full h-full object-contain"
               />
             </div>
-            <div className="leading-tight">
+            <div className="leading-tight whitespace-nowrap">
               <span className="block text-base sm:text-lg font-extrabold tracking-tight text-[#0F172A]">
                 AC Repair <span className="text-[#0284C7]">Kakinada</span>
               </span>
@@ -93,12 +93,12 @@ export const Navbar: React.FC = () => {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <div className="hidden lg:flex items-center gap-7">
+          <div className="hidden lg:flex items-center gap-3.5 xl:gap-6 flex-nowrap">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm font-semibold text-[#475569] hover:text-[#0284C7] transition-colors"
+                className="text-[13px] xl:text-sm font-semibold text-[#475569] hover:text-[#0284C7] transition-colors whitespace-nowrap shrink-0"
               >
                 {link.label}
               </Link>
@@ -106,22 +106,23 @@ export const Navbar: React.FC = () => {
           </div>
 
           {/* Desktop CTAs */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden md:flex items-center gap-2 xl:gap-3 shrink-0">
             <a
               href={SITE_CONFIG.phoneHref}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-[#0F172A] text-sm font-semibold hover:border-[#0284C7] hover:text-[#0284C7] transition-colors shadow-xs"
+              className="inline-flex items-center gap-1.5 xl:gap-2 px-3 xl:px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-[#0F172A] text-[13px] xl:text-sm font-semibold hover:border-[#0284C7] hover:text-[#0284C7] transition-colors shadow-xs whitespace-nowrap shrink-0"
             >
-              <Phone className="w-4 h-4 text-[#0284C7]" />
+              <Phone className="w-4 h-4 text-[#0284C7] shrink-0" />
               <span>Call Now</span>
             </a>
             <a
               href={whatsappQuickUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#14B8A6] hover:bg-[#0D9488] text-white text-sm font-semibold shadow-sm shadow-[#14B8A6]/25 transition-all hover:-translate-y-0.5"
+              className="inline-flex items-center gap-1.5 xl:gap-2 px-3 xl:px-4 py-2.5 rounded-xl bg-[#14B8A6] hover:bg-[#0D9488] text-white text-[13px] xl:text-sm font-semibold shadow-sm shadow-[#14B8A6]/25 transition-all hover:-translate-y-0.5 whitespace-nowrap shrink-0"
             >
-              <MessageCircle className="w-4 h-4" />
-              <span>Book on WhatsApp</span>
+              <MessageCircle className="w-4 h-4 shrink-0" />
+              <span className="hidden xl:inline">Book on WhatsApp</span>
+              <span className="xl:hidden">WhatsApp</span>
             </a>
           </div>
 

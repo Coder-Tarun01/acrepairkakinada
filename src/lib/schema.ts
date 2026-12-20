@@ -5,6 +5,7 @@ import {
   type FaqItem,
   type ServiceItem,
 } from '@/data/siteData';
+import type { BlogPostSummary } from './blog-utils';
 
 export function buildHvacBusinessSchema() {
   return {
@@ -135,5 +136,38 @@ export function buildBreadcrumbSchema(items: BreadcrumbItem[]) {
       name: item.name,
       item: item.url,
     })),
+  };
+}
+
+export function buildBlogPostingSchema(post: BlogPostSummary) {
+  const url = `${SITE_CONFIG.siteUrl}/blog/${post.slug}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date,
+    dateModified: post.date,
+    author: {
+      '@type': 'Organization',
+      name: post.author,
+      url: SITE_CONFIG.siteUrl,
+    },
+    publisher: {
+      '@type': 'HVACBusiness',
+      '@id': `${SITE_CONFIG.siteUrl}/#business`,
+      name: SITE_CONFIG.brandName,
+      url: SITE_CONFIG.siteUrl,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_CONFIG.siteUrl}/my%20logo.png`,
+      },
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': url,
+    },
+    url,
+    keywords: post.tags.join(', '),
   };
 }
