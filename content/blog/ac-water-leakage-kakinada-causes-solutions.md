@@ -1,7 +1,7 @@
 ---
 title: 'AC Water Leakage in Kakinada: 5 Causes and When to Call a Technician'
 slug: ac-water-leakage-kakinada-causes-solutions
-date: '2026-12-22'
+date: '2026-12-23'
 excerpt: >-
   Is your split AC leaking water indoors in Kakinada? Learn five common causes,
   safe first steps, and when to book an AC repair or cleaning technician.
