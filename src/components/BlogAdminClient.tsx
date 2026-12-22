@@ -24,6 +24,7 @@ import {
   Send,
   ShieldCheck,
   Trash2,
+  Unlock,
   Upload,
   X,
 } from 'lucide-react';
@@ -69,7 +70,8 @@ interface UploadedMediaItem {
 }
 
 interface PublishResult {
-  action: 'created' | 'updated';
+  action: 'created' | 'updated' | 'renamed';
+  previousSlug?: string;
   slug: string;
   path: string;
   sha: string;
@@ -78,7 +80,18 @@ interface PublishResult {
   commitUrl: string;
   commitMessage: string;
   branch: string;
+  warning?: string;
   message: string;
+}
+
+interface EditorSnapshot {
+  title: string;
+  slug: string;
+  excerpt: string;
+  author: string;
+  date: string;
+  tags: string;
+  content: string;
 }
 
 interface DeleteResult {
@@ -116,6 +129,9 @@ export const BlogAdminClient: React.FC = () => {
 
   // Editor state
   const [mode, setMode] = useState<'create' | 'update'>('create');
+  const [originalSlug, setOriginalSlug] = useState<string | null>(null);
+  const [slugUnlocked, setSlugUnlocked] = useState(false);
+  const [originalSnapshot, setOriginalSnapshot] = useState<EditorSnapshot | null>(null);
   const [editingSha, setEditingSha] = useState<string | undefined>(undefined);
   const [title, setTitle] = useState('');
   const [slug, setSlug] = useState('');
@@ -148,6 +164,7 @@ export const BlogAdminClient: React.FC = () => {
 
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const editorCardRef = useRef<HTMLDivElement | null>(null);
   const objectUrlsRef = useRef<string[]>([]);
 
   useEffect(() => {
@@ -262,6 +279,9 @@ export const BlogAdminClient: React.FC = () => {
 
   const resetEditor = () => {
     setMode('create');
+    setOriginalSlug(null);
+    setSlugUnlocked(false);
+    setOriginalSnapshot(null);
     setEditingSha(undefined);
     setTitle('');
     setSlug('');
@@ -316,8 +336,11 @@ export const BlogAdminClient: React.FC = () => {
           `Deleted "${deletedSlug}". Vercel will automatically rebuild and remove the page.`,
       });
 
-      if (mode === 'update' && slug === deletedSlug) {
+      if (mode === 'update' && (originalSlug === deletedSlug || slug === deletedSlug)) {
         setMode('create');
+        setOriginalSlug(null);
+        setSlugUnlocked(false);
+        setOriginalSnapshot(null);
         setEditingSha(undefined);
         setTitle('');
         setSlug('');
@@ -361,6 +384,7 @@ export const BlogAdminClient: React.FC = () => {
     setLoadingPostSlug(targetSlug);
     setSubmitError(null);
     setPublishResult(null);
+    setDeleteResult(null);
 
     try {
       const res = await fetch(`/api/blog/${encodeURIComponent(targetSlug)}`, {
@@ -388,7 +412,10 @@ export const BlogAdminClient: React.FC = () => {
         return;
       }
 
+      const joinedTags = data.post.tags.join(', ');
       setMode('update');
+      setOriginalSlug(data.post.slug);
+      setSlugUnlocked(false);
       setEditingSha(data.post.sha);
       setTitle(data.post.title);
       setSlug(data.post.slug);
@@ -396,10 +423,22 @@ export const BlogAdminClient: React.FC = () => {
       setExcerpt(data.post.excerpt);
       setAuthor(data.post.author);
       setDate(data.post.date);
-      setTags(data.post.tags.join(', '));
+      setTags(joinedTags);
       setContent(data.post.content);
+      setOriginalSnapshot({
+        title: data.post.title,
+        slug: data.post.slug,
+        excerpt: data.post.excerpt,
+        author: data.post.author,
+        date: data.post.date,
+        tags: joinedTags,
+        content: data.post.content,
+      });
       setCommitMessage('');
       setEditorTab('write');
+      requestAnimationFrame(() => {
+        editorCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     } catch {
       setSubmitError('Network error while loading post.');
     } finally {
@@ -611,8 +650,14 @@ export const BlogAdminClient: React.FC = () => {
     setSubmitting(true);
 
     try {
-      const res = await fetch('/api/blog', {
-        method: 'POST',
+      const isEditingExisting = mode === 'update' && Boolean(originalSlug);
+      const endpoint = isEditingExisting
+        ? `/api/blog/${encodeURIComponent(originalSlug as string)}`
+        : '/api/blog';
+      const method = isEditingExisting ? 'PUT' : 'POST';
+
+      const res = await fetch(endpoint, {
+        method,
         headers: buildHeaders(adminSecret),
         body: JSON.stringify({
           title: cleanTitle,
@@ -624,25 +669,36 @@ export const BlogAdminClient: React.FC = () => {
           tags,
           commitMessage: commitMessage.trim(),
           mode,
-          sha: mode === 'update' ? editingSha : undefined,
+          sha: isEditingExisting ? editingSha : undefined,
         }),
       });
 
       const data = (await res.json()) as PublishResult & { error?: string };
 
       if (!res.ok) {
-        setSubmitError(data.error || 'Failed to publish post to GitHub.');
+        setSubmitError(data.error || 'Failed to save post to GitHub.');
         return;
       }
 
       setPublishResult(data);
       setSlug(data.slug);
+      setOriginalSlug(data.slug);
+      setSlugUnlocked(false);
       setMode('update');
       setEditingSha(data.sha);
+      setOriginalSnapshot({
+        title: cleanTitle,
+        slug: data.slug,
+        excerpt: excerpt.trim(),
+        author: author.trim(),
+        date: date.trim(),
+        tags,
+        content: cleanContent,
+      });
       setCommitMessage('');
       await fetchPosts(adminSecret, false);
     } catch {
-      setSubmitError('Network error while publishing post to GitHub.');
+      setSubmitError('Network error while saving post to GitHub.');
     } finally {
       setSubmitting(false);
     }
@@ -650,6 +706,18 @@ export const BlogAdminClient: React.FC = () => {
 
   const cleanSlugPreview = slugify(slug) || 'your-post-slug';
   const blogDirPreview = repoInfo?.blogDir || 'content/blog';
+  const isSlugChanged =
+    mode === 'update' && Boolean(originalSlug) && cleanSlugPreview !== originalSlug && isValidSlug(slugify(slug));
+  const hasUnsavedChanges =
+    mode === 'update' &&
+    originalSnapshot !== null &&
+    (title !== originalSnapshot.title ||
+      slug !== originalSnapshot.slug ||
+      excerpt !== originalSnapshot.excerpt ||
+      author !== originalSnapshot.author ||
+      date !== originalSnapshot.date ||
+      tags !== originalSnapshot.tags ||
+      content !== originalSnapshot.content);
 
   if (authChecking) {
     return (
@@ -847,7 +915,8 @@ export const BlogAdminClient: React.FC = () => {
                 </div>
               ) : (
                 posts.map((post) => {
-                  const isActive = mode === 'update' && slug === post.slug;
+                  const isActive =
+                    mode === 'update' && (originalSlug === post.slug || slug === post.slug);
                   return (
                     <div
                       key={post.slug}
@@ -883,7 +952,21 @@ export const BlogAdminClient: React.FC = () => {
                           </p>
                         </div>
                       </button>
-                      <div className="flex items-center pr-3 shrink-0">
+                      <div className="flex items-center gap-0.5 pr-3 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => void handleSelectPost(post.slug)}
+                          disabled={loadingPostSlug === post.slug || deleting}
+                          title={`Edit "${post.title}"`}
+                          aria-label={`Edit ${post.title}`}
+                          className={`p-2 rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
+                            isActive
+                              ? 'text-[#0284C7] bg-[#0EA5E9]/15'
+                              : 'text-slate-400 hover:text-[#0284C7] hover:bg-[#0EA5E9]/10'
+                          }`}
+                        >
+                          <PenSquare className="w-4 h-4" />
+                        </button>
                         <button
                           type="button"
                           onClick={() => {
@@ -914,18 +997,26 @@ export const BlogAdminClient: React.FC = () => {
           </aside>
 
           {/* Main Editor */}
-          <div className="lg:col-span-8 bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-8">
+          <div
+            ref={editorCardRef}
+            className="lg:col-span-8 bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-8 scroll-mt-24"
+          >
             <div className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-100">
-              <div className="flex items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-2.5">
                 {mode === 'update' ? (
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0EA5E9]/10 text-[#0284C7] text-xs font-bold">
                     <PenSquare className="w-3.5 h-3.5" />
-                    Editing Existing Post
+                    Editing: {originalSlug || cleanSlugPreview}.md
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#14B8A6]/10 text-[#0D9488] text-xs font-bold">
                     <FilePlus2 className="w-3.5 h-3.5" />
                     New Post
+                  </span>
+                )}
+                {hasUnsavedChanges && (
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">
+                    Unsaved changes
                   </span>
                 )}
                 {editingSha && (
@@ -936,19 +1027,20 @@ export const BlogAdminClient: React.FC = () => {
               </div>
 
               {mode === 'update' && (
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2.5">
                   <button
                     type="button"
                     onClick={resetEditor}
-                    className="text-xs font-bold text-slate-500 hover:text-[#0284C7] transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs font-bold transition-colors"
                   >
-                    Switch to New Post
+                    <X className="w-3.5 h-3.5" />
+                    Cancel Edit
                   </button>
                   <button
                     type="button"
                     onClick={() =>
                       setDeleteTarget({
-                        slug: slugify(slug) || slug,
+                        slug: originalSlug || slugify(slug) || slug,
                         title: title.trim() || slug,
                         sha: editingSha,
                       })
@@ -992,12 +1084,22 @@ export const BlogAdminClient: React.FC = () => {
             )}
 
             {publishResult && (
-              <div className="mb-6 rounded-2xl bg-emerald-50 border border-emerald-200 p-5 text-sm text-emerald-900 space-y-3">
+              <div
+                className={`mb-6 rounded-2xl p-5 text-sm space-y-3 border ${
+                  publishResult.warning
+                    ? 'bg-amber-50 border-amber-200 text-amber-900'
+                    : 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                }`}
+              >
                 <div className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                  {publishResult.warning ? (
+                    <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                  ) : (
+                    <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                  )}
                   <div>
                     <p className="font-bold">{publishResult.message}</p>
-                    <p className="text-xs text-emerald-800 mt-1 flex items-center gap-1.5 font-mono">
+                    <p className="text-xs opacity-80 mt-1 flex items-center gap-1.5 font-mono">
                       <GitCommitHorizontal className="w-3.5 h-3.5" />
                       {publishResult.commitSha.slice(0, 7)} — {publishResult.commitMessage}
                     </p>
@@ -1061,20 +1163,46 @@ export const BlogAdminClient: React.FC = () => {
 
               {/* Slug */}
               <div>
-                <label
-                  htmlFor="blog-slug"
-                  className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5"
-                >
-                  Slug <span className="text-red-500">*</span>
-                </label>
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <label
+                    htmlFor="blog-slug"
+                    className="block text-xs font-bold uppercase tracking-wider text-slate-600"
+                  >
+                    Slug <span className="text-red-500">*</span>
+                  </label>
+                  {mode === 'update' && (
+                    <button
+                      type="button"
+                      onClick={() => setSlugUnlocked((prev) => !prev)}
+                      className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0284C7] hover:text-[#0369A1] transition-colors"
+                    >
+                      {slugUnlocked ? (
+                        <>
+                          <Lock className="w-3 h-3" />
+                          Lock slug
+                        </>
+                      ) : (
+                        <>
+                          <Unlock className="w-3 h-3" />
+                          Unlock to rename
+                        </>
+                      )}
+                    </button>
+                  )}
+                </div>
                 <input
                   id="blog-slug"
                   type="text"
                   required
+                  readOnly={mode === 'update' && !slugUnlocked}
                   value={slug}
                   onChange={(e) => handleSlugChange(e.target.value)}
                   placeholder="best-ac-temperature-settings-kakinada"
-                  className="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-mono text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0EA5E9] focus:border-[#0EA5E9]"
+                  className={`w-full rounded-xl border px-4 py-2.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#0EA5E9] focus:border-[#0EA5E9] ${
+                    mode === 'update' && !slugUnlocked
+                      ? 'border-slate-200 bg-slate-50 text-slate-500 cursor-not-allowed'
+                      : 'border-slate-300 bg-white text-[#0F172A]'
+                  }`}
                 />
                 <p className="mt-1.5 text-xs text-slate-500">
                   File path:{' '}
@@ -1086,6 +1214,12 @@ export const BlogAdminClient: React.FC = () => {
                     /blog/{cleanSlugPreview}
                   </code>
                 </p>
+                {isSlugChanged && (
+                  <p className="mt-1.5 text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                    Saving will create <code>{cleanSlugPreview}.md</code> and delete the old{' '}
+                    <code>{originalSlug}.md</code> file so there are no duplicates.
+                  </p>
+                )}
               </div>
 
               {/* Optional metadata row */}
@@ -1531,9 +1665,11 @@ export const BlogAdminClient: React.FC = () => {
                   value={commitMessage}
                   onChange={(e) => setCommitMessage(e.target.value)}
                   placeholder={
-                    mode === 'update'
-                      ? `chore(blog): update post "${title || cleanSlugPreview}"`
-                      : `feat(blog): add post "${title || cleanSlugPreview}"`
+                    isSlugChanged
+                      ? `chore(blog): rename "${originalSlug}" to "${cleanSlugPreview}"`
+                      : mode === 'update'
+                        ? `chore(blog): update post "${title || cleanSlugPreview}"`
+                        : `feat(blog): add post "${title || cleanSlugPreview}"`
                   }
                   className="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-mono text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0EA5E9] focus:border-[#0EA5E9]"
                 />
@@ -1542,7 +1678,12 @@ export const BlogAdminClient: React.FC = () => {
               {/* Submit Row */}
               <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
                 <p className="text-xs text-slate-500">
-                  Submits securely via <code className="text-[#0B192C]">/api/blog</code>{' '}
+                  Submits securely via{' '}
+                  <code className="text-[#0B192C]">
+                    {mode === 'update' && originalSlug
+                      ? `PUT /api/blog/${originalSlug}`
+                      : 'POST /api/blog'}
+                  </code>{' '}
                   using your Vercel <code className="text-[#0B192C]">GITHUB_TOKEN</code>.
                 </p>
                 <button
@@ -1553,12 +1694,16 @@ export const BlogAdminClient: React.FC = () => {
                   {submitting ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      Committing to GitHub...
+                      {mode === 'update' ? 'Saving Changes...' : 'Committing to GitHub...'}
                     </>
                   ) : (
                     <>
                       <Send className="w-4 h-4" />
-                      {mode === 'update' ? 'Update Post on GitHub' : 'Publish to GitHub'}
+                      {isSlugChanged
+                        ? 'Rename & Save Changes'
+                        : mode === 'update'
+                          ? 'Save Changes'
+                          : 'Publish to GitHub'}
                     </>
                   )}
                 </button>
