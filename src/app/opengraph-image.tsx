@@ -42,7 +42,7 @@ export default function OpenGraphImage() {
               background: '#14B8A6',
             }}
           />
-          <span>acrepairkakinada.taruninti.in</span>
+          <span>acrepairinkakinada.taruninti.in</span>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>

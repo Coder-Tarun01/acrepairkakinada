@@ -79,7 +79,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (
       typeof entry.url !== 'string' ||
       entry.url.trim().length === 0 ||
-      !entry.url.startsWith('https://acrepairkakinada.taruninti.in')
+      !entry.url.startsWith('https://acrepairinkakinada.taruninti.in')
     ) {
       return false;
     }

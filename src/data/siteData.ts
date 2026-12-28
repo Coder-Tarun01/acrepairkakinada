@@ -49,9 +49,9 @@ export interface PackageTier {
 
 export const SITE_CONFIG = {
   brandName: 'AC Repair Kakinada',
-  siteUrl: 'https://acrepairkakinada.taruninti.in',
+  siteUrl: 'https://acrepairinkakinada.taruninti.in',
   parentDomain: 'taruninti.in',
-  domainDisplay: 'acrepairkakinada.taruninti.in',
+  domainDisplay: 'acrepairinkakinada.taruninti.in',
   phoneDisplay: '+91 98481 51735',
   phoneHref: 'tel:+919848151735',
   whatsappNumber: '919848151735',
@@ -63,7 +63,7 @@ export const SITE_CONFIG = {
     country: 'IN',
   },
   serviceCoverage: 'All Over Kakinada, Andhra Pradesh',
-  email: 'support@acrepairkakinada.taruninti.in',
+  email: 'support@acrepairinkakinada.taruninti.in',
   geo: {
     latitude: 16.9891,
     longitude: 82.2475,
