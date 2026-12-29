@@ -4,12 +4,13 @@ import Link from 'next/link';
 import { Phone, MessageCircle, MapPin, Clock, Mail, ExternalLink } from 'lucide-react';
 import {
   ALL_15_SERVICES,
-  PARTNER_SERVICES,
   SITE_CONFIG,
   buildWhatsAppUrl,
 } from '@/data/siteData';
+import { getLocalBacklinks } from '@/lib/backlinks';
 
 export const Footer: React.FC = () => {
+  const backlinks = getLocalBacklinks();
   const whatsappFooterUrl = buildWhatsAppUrl(
     'Hello AC Repair Kakinada! I have a question regarding AC service in Kakinada.'
   );
@@ -156,26 +157,29 @@ export const Footer: React.FC = () => {
               </p>
             </div>
 
-            <div className="pt-3 border-t border-white/10 space-y-2.5">
-              <h4 className="text-xs font-bold text-white uppercase tracking-wider">
-                Our Appliance Repair Sites
-              </h4>
-              <ul className="space-y-2 text-xs">
-                {PARTNER_SERVICES.map((site) => (
-                  <li key={site.url}>
-                    <a
-                      href={site.url}
-                      target="_blank"
-                      rel="noopener"
-                      className="inline-flex items-center gap-1.5 text-slate-300 hover:text-[#38BDF8] font-medium transition-colors"
-                    >
-                      <span>{site.name}</span>
-                      <ExternalLink className="w-3 h-3 shrink-0 text-[#14B8A6]" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {backlinks.length > 0 && (
+              <div className="pt-3 border-t border-white/10 space-y-2.5">
+                <h4 className="text-xs font-bold text-white uppercase tracking-wider">
+                  Our Appliance Repair Sites
+                </h4>
+                <ul className="space-y-2 text-xs">
+                  {backlinks.map((site) => (
+                    <li key={site.url}>
+                      <a
+                        href={site.url}
+                        target="_blank"
+                        rel="noopener"
+                        title={site.description || undefined}
+                        className="inline-flex items-center gap-1.5 text-slate-300 hover:text-[#38BDF8] font-medium transition-colors"
+                      >
+                        <span>{site.name}</span>
+                        <ExternalLink className="w-3 h-3 shrink-0 text-[#14B8A6]" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
 

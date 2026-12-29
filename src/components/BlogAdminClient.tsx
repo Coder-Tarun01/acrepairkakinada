@@ -16,6 +16,7 @@ import {
   GitBranch,
   GitCommitHorizontal,
   Image as ImageIcon,
+  Link2,
   Loader2,
   Lock,
   LogOut,
@@ -40,6 +41,7 @@ import {
   type BlogPostSummary,
 } from '@/lib/blog-utils';
 import { MarkdownContent } from '@/components/MarkdownContent';
+import { BacklinksAdminTab } from '@/components/BacklinksAdminTab';
 
 interface AdminPostItem extends BlogPostSummary {
   sha?: string;
@@ -54,6 +56,7 @@ interface RepoInfo {
   branch: string;
   blogDir: string;
   mediaDir?: string;
+  backlinksPath?: string;
 }
 
 interface UploadedMediaItem {
@@ -121,6 +124,7 @@ export const BlogAdminClient: React.FC = () => {
   const [authError, setAuthError] = useState<string | null>(null);
 
   const [configured, setConfigured] = useState(false);
+  const [activeTab, setActiveTab] = useState<'blog' | 'backlinks'>('blog');
   const [configMessage, setConfigMessage] = useState<string | null>(null);
   const [repoInfo, setRepoInfo] = useState<RepoInfo | null>(null);
   const [posts, setPosts] = useState<AdminPostItem[]>([]);
@@ -839,12 +843,16 @@ export const BlogAdminClient: React.FC = () => {
               </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Blog Publishing Studio
+              Site Admin Studio
             </h1>
             <p className="text-slate-300 text-sm mt-1">
-              Commits Markdown files directly to{' '}
-              <code className="text-[#38BDF8]">{blogDirPreview}/&lt;slug&gt;.md</code>.
-              Pushes to <code className="text-[#38BDF8]">{repoInfo?.branch || 'main'}</code>{' '}
+              Manage blog posts in{' '}
+              <code className="text-[#38BDF8]">{blogDirPreview}/&lt;slug&gt;.md</code> and
+              footer backlinks in{' '}
+              <code className="text-[#38BDF8]">
+                {repoInfo?.backlinksPath || 'content/backlinks.json'}
+              </code>
+              . Pushes to <code className="text-[#38BDF8]">{repoInfo?.branch || 'main'}</code>{' '}
               trigger automatic Vercel redeploys.
             </p>
           </div>
@@ -880,6 +888,42 @@ export const BlogAdminClient: React.FC = () => {
           </div>
         )}
 
+        {/* Workspace Tabs */}
+        <div className="mb-6 inline-flex rounded-2xl bg-white border border-slate-200 p-1.5 shadow-xs gap-1">
+          <button
+            type="button"
+            onClick={() => setActiveTab('blog')}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-colors ${
+              activeTab === 'blog'
+                ? 'bg-[#0B192C] text-white shadow-xs'
+                : 'text-slate-600 hover:bg-slate-100 hover:text-[#0B192C]'
+            }`}
+          >
+            <FileText className="w-4 h-4" />
+            Blog Posts ({posts.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('backlinks')}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-colors ${
+              activeTab === 'backlinks'
+                ? 'bg-[#0B192C] text-white shadow-xs'
+                : 'text-slate-600 hover:bg-slate-100 hover:text-[#0B192C]'
+            }`}
+          >
+            <Link2 className="w-4 h-4" />
+            Backlinks
+          </button>
+        </div>
+
+        {activeTab === 'backlinks' ? (
+          <BacklinksAdminTab
+            adminSecret={adminSecret}
+            configured={configured}
+            branch={repoInfo?.branch || 'main'}
+            backlinksPath={repoInfo?.backlinksPath}
+          />
+        ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
           {/* Sidebar: Existing Posts */}
           <aside className="lg:col-span-4 bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
@@ -1711,6 +1755,7 @@ export const BlogAdminClient: React.FC = () => {
             </form>
           </div>
         </div>
+        )}
       </div>
 
       {/* Delete Confirmation Modal */}

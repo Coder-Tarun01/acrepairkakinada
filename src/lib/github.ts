@@ -8,6 +8,7 @@ export interface GitHubConfig {
   branch: string;
   blogDir: string;
   mediaDir: string;
+  backlinksPath: string;
 }
 
 export interface GitHubContentFile {
@@ -63,8 +64,14 @@ export function getGitHubConfig(): GitHubConfig | null {
     process.env.GITHUB_MEDIA_DIR?.trim() || 'public/uploads/blog'
   ).replace(/^\/+|\/+$/g, '');
   const mediaDir = rawMediaDir.includes('..') ? 'public/uploads/blog' : rawMediaDir;
+  const rawBacklinksPath = (
+    process.env.GITHUB_BACKLINKS_PATH?.trim() || 'content/backlinks.json'
+  ).replace(/^\/+|\/+$/g, '');
+  const backlinksPath = rawBacklinksPath.includes('..')
+    ? 'content/backlinks.json'
+    : rawBacklinksPath;
 
-  return { token, owner, repo, branch, blogDir, mediaDir };
+  return { token, owner, repo, branch, blogDir, mediaDir, backlinksPath };
 }
 
 export function getPublicRepoTarget() {
@@ -79,7 +86,13 @@ export function getPublicRepoTarget() {
     process.env.GITHUB_MEDIA_DIR?.trim() || 'public/uploads/blog'
   ).replace(/^\/+|\/+$/g, '');
   const mediaDir = rawMediaDir.includes('..') ? 'public/uploads/blog' : rawMediaDir;
-  return { owner, repo, branch, blogDir, mediaDir };
+  const rawBacklinksPath = (
+    process.env.GITHUB_BACKLINKS_PATH?.trim() || 'content/backlinks.json'
+  ).replace(/^\/+|\/+$/g, '');
+  const backlinksPath = rawBacklinksPath.includes('..')
+    ? 'content/backlinks.json'
+    : rawBacklinksPath;
+  return { owner, repo, branch, blogDir, mediaDir, backlinksPath };
 }
 
 export function verifyAdminSecret(provided: string | null): {
