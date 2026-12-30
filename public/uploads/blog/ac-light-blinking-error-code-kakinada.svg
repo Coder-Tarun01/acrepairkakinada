@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+<title id="title">AC blinking light? Six safe checks for Kakinada homes</title>
+<desc id="desc">An illustrated split air conditioner with an alert symbol, a smartphone recording the indicator, a model manual and three safety reminders.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#061b36"/><stop offset="1" stop-color="#0b4d71"/>
+  </linearGradient>
+  <linearGradient id="unit" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#fff"/><stop offset="1" stop-color="#dcecf3"/>
+  </linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#daeff9"/><stop offset="1" stop-color="#a2dff3"/>
+  </linearGradient>
+</defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<circle cx="1165" cy="100" r="240" fill="#20b8d8" opacity=".08"/>
+<circle cx="150" cy="650" r="240" fill="#20b8d8" opacity=".06"/>
+<path d="M0 626Q125 580 250 620T500 620T750 608T1000 620T1280 607V720H0Z" fill="#082a44" opacity=".7"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<rect x="64" y="46" width="274" height="42" rx="21" fill="#c6f1f4"/>
+<text x="201" y="74" text-anchor="middle" fill="#07324c" font-size="18" font-weight="700" letter-spacing="1.2">KAKINADA AC CARE</text>
+<text x="64" y="162" font-size="54" font-weight="800" fill="#fff">AC light blinking?</text>
+<text x="64" y="223" font-size="42" font-weight="700" fill="#a8e7ee">Don't guess the error.</text>
+<text x="64" y="281" font-size="23" fill="#e0eff5">Record the signal and make safe checks.</text>
+<g transform="translate(66 334)">
+  <rect width="492" height="67" rx="15" fill="#143b55" stroke="#4d8298"/>
+  <circle cx="37" cy="33" r="20" fill="#9ce8e7"/><text x="37" y="41" text-anchor="middle" font-size="22" font-weight="700" fill="#0a334b">1</text>
+  <text x="73" y="29" font-size="21" font-weight="700" fill="#fff">Record the exact code</text>
+  <text x="73" y="51" font-size="16" fill="#c4d9e4">Photo or video of the display</text>
+</g>
+<g transform="translate(66 418)">
+  <rect width="492" height="67" rx="15" fill="#143b55" stroke="#4d8298"/>
+  <circle cx="37" cy="33" r="20" fill="#9ce8e7"/><text x="37" y="41" text-anchor="middle" font-size="22" font-weight="700" fill="#0a334b">2</text>
+  <text x="73" y="29" font-size="21" font-weight="700" fill="#fff">Check the model manual</text>
+  <text x="73" y="51" font-size="16" fill="#c4d9e4">Codes differ by brand and model</text>
+</g>
+<g transform="translate(66 502)">
+  <rect width="492" height="67" rx="15" fill="#143b55" stroke="#4d8298"/>
+  <circle cx="37" cy="33" r="20" fill="#f8cd77"/><text x="37" y="41" text-anchor="middle" font-size="22" font-weight="700" fill="#3a2a10">3</text>
+  <text x="73" y="29" font-size="21" font-weight="700" fill="#fff">Stop if unsafe</text>
+  <text x="73" y="51" font-size="16" fill="#c4d9e4">No wiring or internal repairs</text>
+</g>
+<g transform="translate(630 80)">
+  <rect width="570" height="238" rx="24" fill="#fbfeff" opacity=".13"/>
+  <rect x="15" y="17" width="540" height="188" rx="26" fill="url(#unit)" stroke="#9dbfce" stroke-width="3"/>
+  <path d="M15 40Q20 17 45 17H525Q553 19 555 42" fill="none" stroke="#fff" stroke-width="6"/>
+  <path d="M32 143H538V182H32Z" fill="#264756"/>
+  <path d="M39 151H531M39 160H531M39 169H531" stroke="#7094a5" stroke-width="4"/>
+  <rect x="452" y="65" width="76" height="45" rx="8" fill="#123445"/>
+  <text x="490" y="94" fill="#ffd46a" text-anchor="middle" font-size="23" font-weight="800">!</text>
+  <circle cx="431" cy="87" r="6" fill="#f1b742"/>
+  <path d="M425 65l-6-9m12 4v-13m14 18l8-9" stroke="#f8bb44" stroke-width="4" stroke-linecap="round"/>
+  <g stroke="#96deef" stroke-width="9" stroke-linecap="round" fill="none" opacity=".9">
+    <path d="M96 223q-9 30 18 65"/><path d="M216 223q-8 30 12 63"/><path d="M338 223q-8 30 12 65"/>
+  </g>
+</g>
+<g transform="translate(660 350)">
+  <rect x="0" y="0" width="193" height="259" rx="27" fill="#071a2b" stroke="#8cc5d8" stroke-width="3"/>
+  <rect x="13" y="14" width="167" height="223" rx="18" fill="url(#screen)"/>
+  <rect x="67" y="8" width="58" height="9" rx="4" fill="#102b42"/>
+  <rect x="30" y="64" width="133" height="62" rx="8" fill="#fff" stroke="#7da7ba" stroke-width="2"/>
+  <rect x="125" y="78" width="24" height="18" rx="3" fill="#243e50"/>
+  <text x="137" y="93" font-size="16" font-weight="800" text-anchor="middle" fill="#f7cb72">!</text>
+  <path d="M37 111H155" stroke="#32586b" stroke-width="9"/>
+  <rect x="34" y="49" width="124" height="92" rx="4" fill="none" stroke="#0a7295" stroke-width="2" stroke-dasharray="8 4"/>
+  <circle cx="97" cy="191" r="22" fill="#fff" stroke="#567a92" stroke-width="3"/>
+  <circle cx="97" cy="191" r="13" fill="#f06b5b"/>
+  <text x="97" y="252" font-size="14" fill="#cde4ef" font-weight="700" text-anchor="middle">RECORD</text>
+</g>
+<g transform="translate(910 376)">
+  <path d="M24 15Q92 -10 157 15V189Q88 165 24 189Z" fill="#fff" stroke="#98b7c7" stroke-width="3"/>
+  <path d="M157 15Q225 -10 292 15V189Q225 165 157 189Z" fill="#e7f2f6" stroke="#98b7c7" stroke-width="3"/>
+  <path d="M157 15V189" stroke="#81a2b4" stroke-width="3"/>
+  <text x="90" y="53" font-size="20" font-weight="700" fill="#1a4b65" text-anchor="middle">MODEL</text>
+  <text x="90" y="76" font-size="20" font-weight="700" fill="#1a4b65" text-anchor="middle">MANUAL</text>
+  <path d="M48 102h85m-85 17h85m-85 17h70" stroke="#94b6c6" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="224" cy="68" r="27" fill="#c4ede9"/>
+  <path d="M210 68l9 9 18-20" fill="none" stroke="#147a76" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M182 113h84m-84 18h84m-84 18h65" stroke="#94b6c6" stroke-width="5" stroke-linecap="round"/>
+  <text x="157" y="232" fill="#cde4ef" font-size="16" font-weight="700" text-anchor="middle">IDENTIFY THE MODEL</text>
+</g>
+<path d="M64 637H1216" stroke="#75aac2" opacity=".7" stroke-width="1"/>
+<text x="64" y="681" font-size="21" font-weight="700" fill="#e6f7fa">INTI TARUN SERVICES</text>
+<text x="1216" y="681" font-size="20" text-anchor="end" fill="#a9cfe0">Safe first checks • Kakinada</text>
+</g>
+</svg>
