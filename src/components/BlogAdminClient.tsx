@@ -24,6 +24,7 @@ import {
   RefreshCw,
   Send,
   ShieldCheck,
+  Star,
   Trash2,
   Unlock,
   Upload,
@@ -42,6 +43,7 @@ import {
 } from '@/lib/blog-utils';
 import { MarkdownContent } from '@/components/MarkdownContent';
 import { BacklinksAdminTab } from '@/components/BacklinksAdminTab';
+import { ReviewsAdminTab } from '@/components/ReviewsAdminTab';
 
 interface AdminPostItem extends BlogPostSummary {
   sha?: string;
@@ -57,6 +59,7 @@ interface RepoInfo {
   blogDir: string;
   mediaDir?: string;
   backlinksPath?: string;
+  reviewsPath?: string;
 }
 
 interface UploadedMediaItem {
@@ -124,7 +127,7 @@ export const BlogAdminClient: React.FC = () => {
   const [authError, setAuthError] = useState<string | null>(null);
 
   const [configured, setConfigured] = useState(false);
-  const [activeTab, setActiveTab] = useState<'blog' | 'backlinks'>('blog');
+  const [activeTab, setActiveTab] = useState<'blog' | 'backlinks' | 'reviews'>('blog');
   const [configMessage, setConfigMessage] = useState<string | null>(null);
   const [repoInfo, setRepoInfo] = useState<RepoInfo | null>(null);
   const [posts, setPosts] = useState<AdminPostItem[]>([]);
@@ -847,10 +850,14 @@ export const BlogAdminClient: React.FC = () => {
             </h1>
             <p className="text-slate-300 text-sm mt-1">
               Manage blog posts in{' '}
-              <code className="text-[#38BDF8]">{blogDirPreview}/&lt;slug&gt;.md</code> and
-              footer backlinks in{' '}
+              <code className="text-[#38BDF8]">{blogDirPreview}/&lt;slug&gt;.md</code>, footer
+              backlinks in{' '}
               <code className="text-[#38BDF8]">
                 {repoInfo?.backlinksPath || 'content/backlinks.json'}
+              </code>
+              , and customer reviews in{' '}
+              <code className="text-[#38BDF8]">
+                {repoInfo?.reviewsPath || 'content/reviews.json'}
               </code>
               . Pushes to <code className="text-[#38BDF8]">{repoInfo?.branch || 'main'}</code>{' '}
               trigger automatic Vercel redeploys.
@@ -889,11 +896,11 @@ export const BlogAdminClient: React.FC = () => {
         )}
 
         {/* Workspace Tabs */}
-        <div className="mb-6 inline-flex rounded-2xl bg-white border border-slate-200 p-1.5 shadow-xs gap-1">
+        <div className="mb-6 flex flex-wrap rounded-2xl bg-white border border-slate-200 p-1.5 shadow-xs gap-1 w-fit max-w-full">
           <button
             type="button"
             onClick={() => setActiveTab('blog')}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-colors ${
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-colors cursor-pointer ${
               activeTab === 'blog'
                 ? 'bg-[#0B192C] text-white shadow-xs'
                 : 'text-slate-600 hover:bg-slate-100 hover:text-[#0B192C]'
@@ -905,7 +912,7 @@ export const BlogAdminClient: React.FC = () => {
           <button
             type="button"
             onClick={() => setActiveTab('backlinks')}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-colors ${
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-colors cursor-pointer ${
               activeTab === 'backlinks'
                 ? 'bg-[#0B192C] text-white shadow-xs'
                 : 'text-slate-600 hover:bg-slate-100 hover:text-[#0B192C]'
@@ -914,9 +921,28 @@ export const BlogAdminClient: React.FC = () => {
             <Link2 className="w-4 h-4" />
             Backlinks
           </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('reviews')}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-colors cursor-pointer ${
+              activeTab === 'reviews'
+                ? 'bg-[#0B192C] text-white shadow-xs'
+                : 'text-slate-600 hover:bg-slate-100 hover:text-[#0B192C]'
+            }`}
+          >
+            <Star className="w-4 h-4" />
+            Customer Reviews &amp; Ratings
+          </button>
         </div>
 
-        {activeTab === 'backlinks' ? (
+        {activeTab === 'reviews' ? (
+          <ReviewsAdminTab
+            adminSecret={adminSecret}
+            configured={configured}
+            branch={repoInfo?.branch || 'main'}
+            reviewsPath={repoInfo?.reviewsPath}
+          />
+        ) : activeTab === 'backlinks' ? (
           <BacklinksAdminTab
             adminSecret={adminSecret}
             configured={configured}

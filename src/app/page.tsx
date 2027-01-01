@@ -8,12 +8,16 @@ import { WhyChooseUs } from '@/components/WhyChooseUs';
 import { PricingSection } from '@/components/PricingSection';
 import { ServiceAreas } from '@/components/ServiceAreas';
 import { BookingSection } from '@/components/BookingSection';
+import { CustomerReviewsSection } from '@/components/CustomerReviewsSection';
 import { HelpfulGuidesSection } from '@/components/HelpfulGuidesSection';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { JsonLd } from '@/components/JsonLd';
 import { FAQS, SITE_CONFIG } from '@/data/siteData';
 import { buildFaqSchema } from '@/lib/schema';
+import { getPublishedReviews } from '@/lib/reviews';
 import { ArrowRight } from 'lucide-react';
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: {
@@ -41,7 +45,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const publishedReviews = await getPublishedReviews();
+
   return (
     <>
       <JsonLd data={buildFaqSchema(FAQS)} />
@@ -53,6 +59,7 @@ export default function HomePage() {
       <PricingSection />
       <ServiceAreas />
       <BookingSection />
+      <CustomerReviewsSection reviews={publishedReviews} />
       <HelpfulGuidesSection />
 
       {/* Integrated FAQ Section */}

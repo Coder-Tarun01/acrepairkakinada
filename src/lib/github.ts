@@ -9,6 +9,7 @@ export interface GitHubConfig {
   blogDir: string;
   mediaDir: string;
   backlinksPath: string;
+  reviewsPath: string;
 }
 
 export interface GitHubContentFile {
@@ -70,8 +71,14 @@ export function getGitHubConfig(): GitHubConfig | null {
   const backlinksPath = rawBacklinksPath.includes('..')
     ? 'content/backlinks.json'
     : rawBacklinksPath;
+  const rawReviewsPath = (
+    process.env.GITHUB_REVIEWS_PATH?.trim() || 'content/reviews.json'
+  ).replace(/^\/+|\/+$/g, '');
+  const reviewsPath = rawReviewsPath.includes('..')
+    ? 'content/reviews.json'
+    : rawReviewsPath;
 
-  return { token, owner, repo, branch, blogDir, mediaDir, backlinksPath };
+  return { token, owner, repo, branch, blogDir, mediaDir, backlinksPath, reviewsPath };
 }
 
 export function getPublicRepoTarget() {
@@ -92,7 +99,13 @@ export function getPublicRepoTarget() {
   const backlinksPath = rawBacklinksPath.includes('..')
     ? 'content/backlinks.json'
     : rawBacklinksPath;
-  return { owner, repo, branch, blogDir, mediaDir, backlinksPath };
+  const rawReviewsPath = (
+    process.env.GITHUB_REVIEWS_PATH?.trim() || 'content/reviews.json'
+  ).replace(/^\/+|\/+$/g, '');
+  const reviewsPath = rawReviewsPath.includes('..')
+    ? 'content/reviews.json'
+    : rawReviewsPath;
+  return { owner, repo, branch, blogDir, mediaDir, backlinksPath, reviewsPath };
 }
 
 export function verifyAdminSecret(provided: string | null): {
