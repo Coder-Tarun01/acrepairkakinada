@@ -43,19 +43,19 @@ export async function generateMetadata({
 
   return {
     title: `${service.title} in Kakinada`,
-    description: `${service.title} in Kakinada, AP by certified technicians. ${service.shortDescription} Discuss directly on call or WhatsApp for a custom quote.`,
+    description: `${service.title} requests in Kakinada via Inti Tarun Services. ${service.shortDescription} Connect on WhatsApp or call to discuss quotes directly.`,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${service.title} in Kakinada | AC Repair Kakinada`,
+      title: `${service.title} in Kakinada | ${SITE_CONFIG.businessName}`,
       description: service.longDescription,
       url: canonicalUrl,
       images: [
         {
           url: `${SITE_CONFIG.siteUrl}${service.image}`,
-          width: 1200,
-          height: 900,
+          width: 1152,
+          height: 864,
           alt: service.imageAlt,
         },
       ],
@@ -80,7 +80,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
   ]);
 
   const whatsappUrl = buildWhatsAppUrl(
-    `Hello AC Repair Kakinada! I would like to discuss a quote for ${service.title} in Kakinada.`
+    `Hello Inti Tarun Services! I would like to request ${service.title} in Kakinada.`
   );
 
   return (
@@ -121,27 +121,26 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
               <div className="mt-7 flex flex-wrap gap-3.5">
                 <a
                   href="#booking"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0EA5E9] hover:bg-[#0284C7] text-white text-sm font-bold transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0369A1] hover:bg-[#075985] text-white text-sm font-bold transition-colors"
                 >
-                  <span>Book {service.title}</span>
+                  <span>Request {service.title}</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#14B8A6] hover:bg-[#0D9488] text-white text-sm font-bold transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-bold transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  <span>Discuss Directly on WhatsApp</span>
+                  <span>WhatsApp Request</span>
                 </a>
                 <a
                   href={SITE_CONFIG.phoneHref}
-                  aria-label="Call AC Repair Kakinada"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-sm font-semibold transition-colors"
                 >
                   <Phone className="w-4 h-4 text-[#38BDF8]" />
-                  <span>Call Now</span>
+                  <span>{SITE_CONFIG.phoneDisplay}</span>
                 </a>
               </div>
             </div>
@@ -229,8 +228,8 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
               Available All Over Kakinada
             </h2>
             <p className="text-sm text-[#475569] mb-4">
-              Our mobile technicians provide same-day doorstep {service.title.toLowerCase()} all
-              over Kakinada, Andhra Pradesh for homes, apartments, clinics, and commercial spaces.
+              {SITE_CONFIG.businessName} coordinates {service.title.toLowerCase()} inquiries with
+              available independent local technicians in Kakinada, Andhra Pradesh.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {KAKINADA_COVERAGE_HIGHLIGHTS.map((item) => (

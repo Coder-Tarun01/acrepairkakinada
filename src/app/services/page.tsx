@@ -14,9 +14,9 @@ import { Reveal } from '@/components/Reveal';
 import { buildBreadcrumbSchema } from '@/lib/schema';
 
 export const metadata: Metadata = {
-  title: 'All AC, Heating & HVAC Services in Kakinada',
+  title: 'AC, Heating & HVAC Service Catalog in Kakinada',
   description:
-    'Explore our complete catalog of AC repair Kakinada, A/C installation, foam-jet cleaning, vent sanitization, filter replacement, heating system & HVAC maintenance services.',
+    'Browse individual AC, heating, cleaning, installation, and HVAC maintenance service requests handled through independent local technicians in Kakinada.',
   alternates: {
     canonical: `${SITE_CONFIG.siteUrl}/services`,
   },
@@ -47,7 +47,7 @@ export default function ServicesCatalogPage() {
   ] as const;
 
   const whatsappUrl = buildWhatsAppUrl(
-    'Hello AC Repair Kakinada! I would like to discuss an AC or HVAC service.'
+    'Hello Inti Tarun Services! I would like to request an AC or HVAC service in Kakinada.'
   );
 
   return (
@@ -68,29 +68,28 @@ export default function ServicesCatalogPage() {
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight max-w-3xl">
             Complete AC, Heating &amp; HVAC Services in Kakinada
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
-            Whether you need urgent AC repair Kakinada, precision AC installation Kakinada, or
-            preventive HVAC system maintenance, our certified technicians arrive within 60 minutes.
-            Discuss directly on call or WhatsApp for a tailored quote.
+          <p className="mt-4 text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
+            Browse individual AC, cleaning, installation, and HVAC service pages below.{' '}
+            {SITE_CONFIG.businessName} connects you with independent local technicians in Kakinada
+            so you can discuss scope and pricing directly before work begins.
           </p>
 
           <div className="mt-7 flex flex-wrap gap-3">
             <a
               href={SITE_CONFIG.phoneHref}
-              aria-label="Call AC Repair Kakinada"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0EA5E9] hover:bg-[#0284C7] text-white text-sm font-bold transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0369A1] hover:bg-[#075985] text-white text-sm font-bold transition-colors"
             >
               <Phone className="w-4 h-4" />
-              <span>Call Now</span>
+              <span>{SITE_CONFIG.phoneDisplay}</span>
             </a>
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#14B8A6] hover:bg-[#0D9488] text-white text-sm font-bold transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-bold transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>Discuss Directly on WhatsApp</span>
+              <span>WhatsApp Request</span>
             </a>
           </div>
         </div>
@@ -200,10 +199,10 @@ export default function ServicesCatalogPage() {
 
           <div>
             <h2 className="text-2xl font-extrabold text-[#0F172A] mb-4">
-              Available All Over Kakinada
+              Available Across Kakinada
             </h2>
             <p className="text-sm text-[#475569] mb-4">
-              All 15 services above are available with fast doorstep technician dispatch all over
+              Service requests are coordinated with available independent local technicians across
               Kakinada, Andhra Pradesh:
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

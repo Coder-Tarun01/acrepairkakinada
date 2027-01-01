@@ -24,7 +24,7 @@ export default function FaqPage() {
   ]);
 
   const whatsappUrl = buildWhatsAppUrl(
-    'Hello AC Repair Kakinada! I have a question about AC repair or installation.'
+    'Hello Inti Tarun Services! I have a question about requesting an AC technician in Kakinada.'
   );
 
   return (
@@ -45,9 +45,9 @@ export default function FaqPage() {
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
             AC Repair &amp; HVAC Frequently Asked Questions
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">
-            Clear answers on refrigerant gas refills, indoor water dripping, installation process,
-            annual maintenance contracts, and supported AC brands across Kakinada.
+          <p className="mt-4 text-base sm:text-lg text-slate-200 leading-relaxed">
+            Clear answers about how our local AC technician referral service works, direct pricing
+            discussions, water leakage checks, and supported AC brands in Kakinada.
           </p>
         </div>
       </section>
@@ -61,25 +61,25 @@ export default function FaqPage() {
           <div className="rounded-3xl bg-[#0B192C] text-white p-7 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div>
               <h2 className="text-xl sm:text-2xl font-extrabold">
-                Need a Direct Answer or Custom Quote?
+                Need to Reach a Local AC Technician?
               </h2>
-              <p className="mt-1.5 text-sm text-slate-300">
-                Discuss your AC issue directly with our Kakinada lead technician.
+              <p className="mt-1.5 text-sm text-slate-200">
+                Contact {SITE_CONFIG.businessName} on call or WhatsApp with your AC issue.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
               <a
                 href={SITE_CONFIG.phoneHref}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0EA5E9] hover:bg-[#0284C7] text-white text-sm font-bold transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0369A1] hover:bg-[#075985] text-white text-sm font-bold transition-colors"
               >
                 <Phone className="w-4 h-4" />
-                <span>Call Now</span>
+                <span>{SITE_CONFIG.phoneDisplay}</span>
               </a>
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#14B8A6] hover:bg-[#0D9488] text-white text-sm font-bold transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-bold transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>WhatsApp</span>
@@ -88,7 +88,7 @@ export default function FaqPage() {
                 href="/#booking"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition-colors"
               >
-                <span>Book Online</span>
+                <span>Request Form</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

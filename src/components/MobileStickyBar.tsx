@@ -6,7 +6,7 @@ import { SITE_CONFIG, buildWhatsAppUrl } from '@/data/siteData';
 
 export const MobileStickyBar: React.FC = () => {
   const whatsappUrl = buildWhatsAppUrl(
-    'Hi AC Repair Kakinada! I need AC repair/service in Kakinada.'
+    'Hello Inti Tarun Services! I need AC repair/service in Kakinada.'
   );
 
   return (
@@ -26,10 +26,10 @@ export const MobileStickyBar: React.FC = () => {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-[#14B8A6] text-white font-bold text-sm shadow-sm active:scale-[0.98] transition-transform"
+          className="inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-[#0F766E] text-white font-bold text-sm shadow-sm active:scale-[0.98] transition-transform"
         >
           <MessageCircle className="w-4 h-4" />
-          <span>WhatsApp Book</span>
+          <span>WhatsApp Request</span>
         </a>
       </div>
     </div>

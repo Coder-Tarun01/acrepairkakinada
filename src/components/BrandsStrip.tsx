@@ -6,12 +6,12 @@ export const BrandsStrip: React.FC = () => {
 
   return (
     <section
-      aria-label="AC and HVAC Brands We Service"
+      aria-label="AC and HVAC Brands Supported for Service Requests"
       className="py-10 bg-white border-y border-slate-200/80 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 text-center">
         <p className="text-xs font-bold uppercase tracking-widest text-[#475569]">
-          Multi-Brand Certified Expertise Across All Leading AC &amp; HVAC Manufacturers
+          Independent Multi-Brand Service Requests (Not an Authorized Brand Center)
         </p>
       </div>
 
@@ -28,7 +28,7 @@ export const BrandsStrip: React.FC = () => {
           {repeatedBrands.map((brand, idx) => (
             <div
               key={`${brand}-${idx}`}
-              className="px-6 py-3 rounded-xl border border-slate-200/70 bg-[#F8FAFC] text-slate-500 hover:text-[#0284C7] hover:border-[#0EA5E9]/40 hover:bg-white transition-all duration-200 shrink-0"
+              className="px-6 py-3 rounded-xl border border-slate-200/70 bg-[#F8FAFC] text-slate-600 hover:text-[#0369A1] hover:border-[#0284C7]/40 hover:bg-white transition-all duration-200 shrink-0"
             >
               <span className="text-sm sm:text-base font-extrabold tracking-tight whitespace-nowrap">
                 {brand}

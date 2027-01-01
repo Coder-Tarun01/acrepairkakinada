@@ -8,7 +8,7 @@ import { Footer } from '@/components/Footer';
 import { MobileStickyBar } from '@/components/MobileStickyBar';
 import { JsonLd } from '@/components/JsonLd';
 import { SITE_CONFIG } from '@/data/siteData';
-import { buildHvacBusinessSchema } from '@/lib/schema';
+import { buildBusinessSchema, buildWebSiteSchema } from '@/lib/schema';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -25,20 +25,11 @@ const plusJakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
   title: {
-    default: 'AC Repair Kakinada | Fast AC Service, Installation & HVAC Specialists',
-    template: '%s | AC Repair Kakinada',
+    default: 'AC Repair in Kakinada | Inti Tarun Services',
+    template: '%s | Inti Tarun Services',
   },
   description:
-    'Trusted AC repair Kakinada, AC service in Kakinada, AC installation Kakinada & HVAC repair Kakinada. Same-day 60-minute doorstep arrival all over Kakinada, Andhra Pradesh.',
-  keywords: [
-    'AC repair Kakinada',
-    'AC service in Kakinada',
-    'AC installation Kakinada',
-    'HVAC repair Kakinada',
-    'A/C system repair Kakinada',
-    'Foam-jet AC cleaning Kakinada',
-    'AC vent cleaning Kakinada',
-  ],
+    'Need AC repair in Kakinada? Inti Tarun Services connects you with local AC technicians for repair, cleaning and maintenance. Contact us on WhatsApp.',
   alternates: {
     canonical: SITE_CONFIG.siteUrl,
   },
@@ -46,16 +37,16 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_IN',
     url: SITE_CONFIG.siteUrl,
-    siteName: SITE_CONFIG.brandName,
-    title: 'AC Repair Kakinada | Fast AC Service, Installation & HVAC Specialists',
+    siteName: `${SITE_CONFIG.businessName} — ${SITE_CONFIG.brandName}`,
+    title: 'AC Repair in Kakinada | Inti Tarun Services',
     description:
-      'Certified technicians arriving within 60 minutes across Kakinada, AP. Discuss directly for custom quotes, genuine spares, and reliable foam-jet deep cleaning.',
+      'Need AC repair in Kakinada? Inti Tarun Services connects you with independent local AC technicians for repair, cleaning, installation, and maintenance.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AC Repair Kakinada | Same-Day AC & HVAC Service',
+    title: 'AC Repair in Kakinada | Inti Tarun Services',
     description:
-      'Fast AC repair, installation, foam-jet cleaning & HVAC maintenance across Kakinada, Andhra Pradesh.',
+      'Connect with independent local AC technicians in Kakinada for repair, cleaning, installation, and maintenance via WhatsApp or call.',
   },
   robots: {
     index: true,
@@ -71,7 +62,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${plusJakarta.variable}`}>
       <body className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-[#0EA5E9]/20 selection:text-[#0B192C]">
-        <JsonLd data={buildHvacBusinessSchema()} />
+        <JsonLd data={buildBusinessSchema()} />
+        <JsonLd data={buildWebSiteSchema()} />
         <Suspense fallback={null}>
           <RouteLoader />
         </Suspense>

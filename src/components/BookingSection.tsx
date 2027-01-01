@@ -2,13 +2,13 @@
 
 import React, { useState, useEffect } from 'react';
 import {
-  CalendarCheck,
   MessageCircle,
-  CheckCircle2,
   PhoneCall,
   ShieldCheck,
   Clock,
   AlertCircle,
+  ArrowRight,
+  RotateCcw,
 } from 'lucide-react';
 import {
   AC_TYPES,
@@ -17,7 +17,6 @@ import {
   TIME_SLOTS,
   buildWhatsAppUrl,
 } from '@/data/siteData';
-import { Reveal } from '@/components/Reveal';
 
 interface BookingSectionProps {
   defaultService?: string;
@@ -29,14 +28,14 @@ interface FormErrors {
   phone?: string;
 }
 
-interface ConfirmedBooking {
-  referenceId: string;
+interface PreparedRequest {
   fullName: string;
-  phone: string;
+  cleanPhone: string;
   area: string;
   acType: string;
   service: string;
   timeSlot: string;
+  whatsappUrl: string;
 }
 
 export const BookingSection: React.FC<BookingSectionProps> = ({
@@ -50,7 +49,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
   const [service, setService] = useState(defaultService || ALL_15_SERVICES[5].label);
   const [timeSlot, setTimeSlot] = useState<string>(TIME_SLOTS[0]);
   const [errors, setErrors] = useState<FormErrors>({});
-  const [confirmed, setConfirmed] = useState<ConfirmedBooking | null>(null);
+  const [prepared, setPrepared] = useState<PreparedRequest | null>(null);
 
   useEffect(() => {
     if (defaultService) {
@@ -77,11 +76,11 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
       const customEvent = e as CustomEvent<{ service?: string; area?: string }>;
       if (customEvent.detail?.service) {
         setService(customEvent.detail.service);
-        setConfirmed(null);
+        setPrepared(null);
       }
       if (customEvent.detail?.area) {
         setArea(customEvent.detail.area);
-        setConfirmed(null);
+        setPrepared(null);
       }
     };
 
@@ -113,42 +112,45 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
     return { valid: Object.keys(nextErrors).length === 0, cleanPhone };
   };
 
-  const buildBookingWhatsAppLink = (cleanPhone: string, refId?: string) => {
+  const buildRequestWhatsAppLink = (cleanPhone: string, cleanArea: string) => {
     const lines = [
-      '*New AC Service Request – AC Repair Kakinada*',
-      refId ? `Ref ID: ${refId}` : null,
+      '*AC Service Request – Inti Tarun Services (Kakinada)*',
       `Name: ${fullName.trim()}`,
       `Phone: +91 ${cleanPhone}`,
-      `Location: ${area.trim() || 'All Over Kakinada'}, Kakinada`,
+      `Location: ${cleanArea}`,
       `AC Type: ${acType}`,
       `Service Needed: ${service}`,
-      `Preferred Slot: ${timeSlot}`,
-    ].filter(Boolean);
+      `Preferred Time: ${timeSlot}`,
+    ];
     return buildWhatsAppUrl(lines.join('\n'));
   };
 
-  const handleConfirmBooking = (e: React.FormEvent) => {
-    e.preventDefault();
-    const { valid, cleanPhone } = validate();
-    if (!valid) return;
-
-    const randomCode = Math.floor(1000 + Math.random() * 9000);
-    setConfirmed({
-      referenceId: `ARK-KKD-${randomCode}`,
+  const prepareRequestData = (cleanPhone: string): PreparedRequest => {
+    const cleanArea = area.trim() || 'Kakinada';
+    return {
       fullName: fullName.trim(),
-      phone: `+91 ${cleanPhone}`,
-      area: area.trim() || 'Kakinada',
+      cleanPhone,
+      area: cleanArea,
       acType,
       service,
       timeSlot,
-    });
+      whatsappUrl: buildRequestWhatsAppLink(cleanPhone, cleanArea),
+    };
   };
 
-  const handleWhatsAppSubmit = () => {
+  const handlePrepareRequest = (e: React.FormEvent) => {
+    e.preventDefault();
     const { valid, cleanPhone } = validate();
     if (!valid) return;
-    const url = buildBookingWhatsAppLink(cleanPhone);
-    window.open(url, '_blank', 'noopener,noreferrer');
+    setPrepared(prepareRequestData(cleanPhone));
+  };
+
+  const handleDirectWhatsApp = () => {
+    const { valid, cleanPhone } = validate();
+    if (!valid) return;
+    const req = prepareRequestData(cleanPhone);
+    setPrepared(req);
+    window.open(req.whatsappUrl, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -158,41 +160,47 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Left Trust Column */}
+          {/* Left Info Column */}
           <div className="lg:col-span-5 space-y-6">
-            <span className="inline-block px-3.5 py-1 rounded-full bg-[#0284C7]/10 text-[#0284C7] text-xs font-bold uppercase tracking-wider">
-              Instant Doorstep Dispatch
+            <span className="inline-block px-3.5 py-1 rounded-full bg-[#0284C7]/10 text-[#0369A1] text-xs font-bold uppercase tracking-wider">
+              WhatsApp Service Request
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
-              Book Certified AC Service in 30 Seconds
+              Request an AC Technician in Kakinada
             </h2>
             <p className="text-base text-[#475569] leading-relaxed">
-              Reserve your technician online or send your request directly on WhatsApp to discuss
-              your quote and schedule arrival within 5 minutes.
+              This is a WhatsApp-based request form. Submitting prepares your prefilled message—it
+              does not send anything automatically until you tap to send it on WhatsApp or call us
+              directly.
             </p>
 
             <div className="space-y-4 pt-2">
               <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
-                <div className="w-10 h-10 rounded-xl bg-[#14B8A6]/10 text-[#0F766E] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#0F766E]/10 text-[#0F766E] flex items-center justify-center shrink-0">
                   <Clock className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-[#0F172A]">60-Minute Arrival Guarantee</h3>
+                  <h3 className="text-sm font-bold text-[#0F172A]">
+                    Availability-Based Coordination
+                  </h3>
                   <p className="text-xs text-[#475569] mt-0.5">
-                    Operating daily {SITE_CONFIG.workingHours} across all Kakinada wards.
+                    Inquiry hours: {SITE_CONFIG.workingHours}. Visits depend on independent local
+                    technician availability.
                   </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
-                <div className="w-10 h-10 rounded-xl bg-[#0284C7]/10 text-[#0284C7] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#0284C7]/10 text-[#0369A1] flex items-center justify-center shrink-0">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-[#0F172A]">Discuss Directly &amp; Pay After Fix</h3>
+                  <h3 className="text-sm font-bold text-[#0F172A]">
+                    Discuss Charges Directly First
+                  </h3>
                   <p className="text-xs text-[#475569] mt-0.5">
-                    Direct upfront estimate before work begins; UPI, cash, or card accepted after
-                    completion.
+                    Confirm inspection fees, repair scope, and spare parts directly with the
+                    independent technician before approving any work.
                   </p>
                 </div>
               </div>
@@ -205,10 +213,9 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                   <p className="text-xs text-slate-300">Prefer speaking directly?</p>
                   <a
                     href={SITE_CONFIG.phoneHref}
-                    aria-label="Call AC Repair Kakinada Dispatch"
                     className="inline-flex items-center gap-2 text-base font-extrabold text-white hover:text-[#38BDF8] transition-colors"
                   >
-                    <span>Call Dispatch Now</span>
+                    <span>{SITE_CONFIG.phoneDisplay}</span>
                   </a>
                 </div>
               </div>
@@ -217,70 +224,82 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
 
           {/* Right Form Card */}
           <div className="lg:col-span-7">
-            <Reveal delayMs={60}>
-              <div className="bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-200/60 p-6 sm:p-8 lg:p-10">
-              {confirmed ? (
+            <div className="bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-200/60 p-6 sm:p-8 lg:p-10">
+              {prepared ? (
                 <div className="text-center py-6 space-y-5">
-                  <div className="w-16 h-16 rounded-2xl bg-[#14B8A6]/15 text-[#0F766E] flex items-center justify-center mx-auto">
-                    <CheckCircle2 className="w-9 h-9" />
+                  <div className="w-16 h-16 rounded-2xl bg-[#0F766E]/10 text-[#0F766E] flex items-center justify-center mx-auto">
+                    <MessageCircle className="w-9 h-9" />
                   </div>
                   <div>
-                    <span className="inline-block px-3 py-1 rounded-full bg-[#0284C7]/10 text-[#0284C7] text-xs font-bold mb-2">
-                      Booking Reference: {confirmed.referenceId}
-                    </span>
                     <h3 className="text-2xl font-extrabold text-[#0F172A]">
-                      Booking Confirmed for {confirmed.fullName}!
+                      Your Service Request Is Ready!
                     </h3>
-                    <p className="mt-2 text-sm text-[#475569] max-w-md mx-auto">
-                      Our nearest Kakinada technician is being assigned and will call you on{' '}
-                      <strong className="text-[#0F172A]">{confirmed.phone}</strong> shortly to
-                      confirm details.
+                    <p className="mt-2 text-sm text-[#475569] max-w-md mx-auto leading-relaxed">
+                      Tap below to send your service details via WhatsApp. We&apos;ll connect you
+                      with an available local AC technician once we receive your request.
                     </p>
                   </div>
 
                   <div className="bg-[#F8FAFC] rounded-2xl border border-slate-200 p-5 text-left grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                     <div>
-                      <span className="block text-xs text-slate-500">Service</span>
-                      <span className="font-bold text-[#0F172A]">{confirmed.service}</span>
+                      <span className="block text-xs text-slate-600">Name</span>
+                      <span className="font-bold text-[#0F172A]">{prepared.fullName}</span>
                     </div>
                     <div>
-                      <span className="block text-xs text-slate-500">AC System Type</span>
-                      <span className="font-bold text-[#0F172A]">{confirmed.acType}</span>
+                      <span className="block text-xs text-slate-600">Phone</span>
+                      <span className="font-bold text-[#0F172A]">+91 {prepared.cleanPhone}</span>
                     </div>
                     <div>
-                      <span className="block text-xs text-slate-500">Locality</span>
-                      <span className="font-bold text-[#0F172A]">{confirmed.area}, Kakinada</span>
+                      <span className="block text-xs text-slate-600">Service</span>
+                      <span className="font-bold text-[#0F172A]">{prepared.service}</span>
                     </div>
                     <div>
-                      <span className="block text-xs text-slate-500">Preferred Slot</span>
-                      <span className="font-bold text-[#0F172A]">{confirmed.timeSlot}</span>
+                      <span className="block text-xs text-slate-600">AC System Type</span>
+                      <span className="font-bold text-[#0F172A]">{prepared.acType}</span>
+                    </div>
+                    <div>
+                      <span className="block text-xs text-slate-600">Location</span>
+                      <span className="font-bold text-[#0F172A]">{prepared.area}</span>
+                    </div>
+                    <div>
+                      <span className="block text-xs text-slate-600">Preferred Time</span>
+                      <span className="font-bold text-[#0F172A]">{prepared.timeSlot}</span>
                     </div>
                   </div>
 
                   <div className="flex flex-col sm:flex-row gap-3 pt-2 justify-center">
                     <a
-                      href={buildBookingWhatsAppLink(
-                        normalizeIndianPhone(confirmed.phone),
-                        confirmed.referenceId
-                      )}
+                      href={prepared.whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#14B8A6] hover:bg-[#0D9488] text-white font-bold text-sm transition-colors"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white font-bold text-sm transition-colors shadow-sm"
                     >
                       <MessageCircle className="w-4 h-4" />
-                      <span>Share Reference on WhatsApp</span>
+                      <span>Send Request on WhatsApp</span>
                     </a>
                     <button
                       type="button"
-                      onClick={() => setConfirmed(null)}
-                      className="px-6 py-3.5 rounded-xl border border-slate-200 text-sm font-semibold text-[#0F172A] hover:bg-slate-50 cursor-pointer"
+                      onClick={() => setPrepared(null)}
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-slate-200 text-sm font-semibold text-[#0F172A] hover:bg-slate-50 cursor-pointer"
                     >
-                      Book Another Service
+                      <RotateCcw className="w-4 h-4" />
+                      <span>Edit Request Details</span>
                     </button>
                   </div>
+
+                  <p className="text-xs text-slate-600">
+                    Or call{' '}
+                    <a
+                      href={SITE_CONFIG.phoneHref}
+                      className="font-bold text-[#0369A1] hover:underline"
+                    >
+                      {SITE_CONFIG.phoneDisplay}
+                    </a>{' '}
+                    to share these details by phone.
+                  </p>
                 </div>
               ) : (
-                <form onSubmit={handleConfirmBooking} noValidate className="space-y-5">
+                <form onSubmit={handlePrepareRequest} noValidate className="space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                       <label
@@ -300,12 +319,12 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                         placeholder="e.g., Srinivas Rao"
                         className={`w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border text-sm text-[#0F172A] focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#0EA5E9]/30 ${
                           errors.fullName
-                            ? 'border-red-400 focus:border-red-500'
-                            : 'border-slate-200 focus:border-[#0284C7]'
+                            ? 'border-red-500 focus:border-red-600'
+                            : 'border-slate-200 focus:border-[#0369A1]'
                         }`}
                       />
                       {errors.fullName && (
-                        <p className="mt-1.5 inline-flex items-center gap-1 text-xs text-red-600 font-medium">
+                        <p className="mt-1.5 inline-flex items-center gap-1 text-xs text-red-700 font-medium">
                           <AlertCircle className="w-3.5 h-3.5" />
                           {errors.fullName}
                         </p>
@@ -320,7 +339,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                         Phone Number (10-Digit Mobile) *
                       </label>
                       <div className="relative flex items-center">
-                        <span className="absolute left-3.5 text-sm font-semibold text-slate-500 select-none">
+                        <span className="absolute left-3.5 text-sm font-semibold text-slate-600 select-none">
                           +91
                         </span>
                         <input
@@ -336,13 +355,13 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                           placeholder="Enter 10-digit mobile"
                           className={`w-full pl-12 pr-4 py-3 rounded-xl bg-[#F8FAFC] border text-sm text-[#0F172A] focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#0EA5E9]/30 ${
                             errors.phone
-                              ? 'border-red-400 focus:border-red-500'
-                              : 'border-slate-200 focus:border-[#0284C7]'
+                              ? 'border-red-500 focus:border-red-600'
+                              : 'border-slate-200 focus:border-[#0369A1]'
                           }`}
                         />
                       </div>
                       {errors.phone && (
-                        <p className="mt-1.5 inline-flex items-center gap-1 text-xs text-red-600 font-medium">
+                        <p className="mt-1.5 inline-flex items-center gap-1 text-xs text-red-700 font-medium">
                           <AlertCircle className="w-3.5 h-3.5" />
                           {errors.phone}
                         </p>
@@ -363,8 +382,8 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                         type="text"
                         value={area}
                         onChange={(e) => setArea(e.target.value)}
-                        placeholder="Enter your location in Kakinada"
-                        className="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border border-slate-200 text-sm text-[#0F172A] focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]"
+                        placeholder="Enter your area or landmark in Kakinada"
+                        className="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border border-slate-200 text-sm text-[#0F172A] focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0369A1]"
                       />
                     </div>
 
@@ -379,7 +398,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                         id="booking-ac-type"
                         value={acType}
                         onChange={(e) => setAcType(e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border border-slate-200 text-sm text-[#0F172A] focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]"
+                        className="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border border-slate-200 text-sm text-[#0F172A] focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0369A1]"
                       >
                         {AC_TYPES.map((type) => (
                           <option key={type} value={type}>
@@ -402,7 +421,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                         id="booking-service"
                         value={service}
                         onChange={(e) => setService(e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border border-slate-200 text-sm text-[#0F172A] focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]"
+                        className="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border border-slate-200 text-sm text-[#0F172A] focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0369A1]"
                       >
                         {ALL_15_SERVICES.map((srv) => (
                           <option key={srv.label} value={srv.label}>
@@ -423,7 +442,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                         id="booking-slot"
                         value={timeSlot}
                         onChange={(e) => setTimeSlot(e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border border-slate-200 text-sm text-[#0F172A] focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]"
+                        className="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border border-slate-200 text-sm text-[#0F172A] focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0369A1]"
                       >
                         {TIME_SLOTS.map((slot) => (
                           <option key={slot} value={slot}>
@@ -437,25 +456,24 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                   <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white font-bold text-sm sm:text-base shadow-lg shadow-[#0284C7]/25 transition-all hover:-translate-y-0.5 cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-[#0369A1] hover:bg-[#075985] text-white font-bold text-sm sm:text-base shadow-lg shadow-[#0284C7]/20 transition-all hover:-translate-y-0.5 cursor-pointer"
                     >
-                      <CalendarCheck className="w-5 h-5" />
-                      <span>Confirm Booking</span>
+                      <span>Prepare WhatsApp Request</span>
+                      <ArrowRight className="w-5 h-5" />
                     </button>
 
                     <button
                       type="button"
-                      onClick={handleWhatsAppSubmit}
-                      className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-[#14B8A6] hover:bg-[#0D9488] text-white font-bold text-sm sm:text-base shadow-lg shadow-[#14B8A6]/25 transition-all hover:-translate-y-0.5 cursor-pointer"
+                      onClick={handleDirectWhatsApp}
+                      className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white font-bold text-sm sm:text-base shadow-lg shadow-[#0F766E]/20 transition-all hover:-translate-y-0.5 cursor-pointer"
                     >
                       <MessageCircle className="w-5 h-5" />
-                      <span>Send Details via WhatsApp</span>
+                      <span>Send Request on WhatsApp</span>
                     </button>
                   </div>
                 </form>
               )}
-              </div>
-            </Reveal>
+            </div>
           </div>
         </div>
       </div>

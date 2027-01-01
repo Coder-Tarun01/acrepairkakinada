@@ -51,4 +51,4 @@ Watch for warning signs early instead of waiting for a mid-afternoon shutdown:
 
 ## Need a Pre-Summer AC Tune-Up in Kakinada?
 
-Our certified technicians cover all areas across Kakinada — including **Bhanugudi, Rama Rao Peta, Sarpavaram, Jagannaickpur, and Balaji Cheruvu** — with same-day doorstep arrival. Call or WhatsApp us anytime to discuss your AC service quote.
+If you need help with [AC maintenance in Kakinada](/services/ac-system-maintenance), [deep coil cleaning](/services/ac-services-cleaning), or [AC fault inspection](/services/ac-system-repair), [Inti Tarun Services](/) connects you with independent local AC technicians across Kakinada (subject to availability). [Request a technician via WhatsApp](/#booking) or call to discuss scope and pricing directly before work begins. You can also review our [AC cooling fixes for Kakinada humidity](/blog/ac-not-cooling-kakinada-humidity-fixes).

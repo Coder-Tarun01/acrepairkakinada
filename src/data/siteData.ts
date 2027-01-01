@@ -49,6 +49,10 @@ export interface PackageTier {
 
 export const SITE_CONFIG = {
   brandName: 'AC Repair Kakinada',
+  businessName: 'Inti Tarun Services',
+  businessLocation: 'Kakinada, Andhra Pradesh',
+  businessModelSummary:
+    'Inti Tarun Services is a local AC technician referral and coordination service in Kakinada. We do not operate a physical repair shop or employ in-house technicians; we connect customers with independent local technicians who handle inspection, pricing, and service directly.',
   siteUrl: 'https://acrepairinkakinada.taruninti.in',
   parentDomain: 'taruninti.in',
   domainDisplay: 'acrepairinkakinada.taruninti.in',
@@ -62,12 +66,8 @@ export const SITE_CONFIG = {
     region: 'Andhra Pradesh',
     country: 'IN',
   },
-  serviceCoverage: 'All Over Kakinada, Andhra Pradesh',
+  serviceCoverage: 'Kakinada, Andhra Pradesh (subject to independent technician availability)',
   email: 'support@acrepairinkakinada.taruninti.in',
-  geo: {
-    latitude: 16.9891,
-    longitude: 82.2475,
-  },
 };
 
 export function buildWhatsAppUrl(message: string): string {
@@ -85,31 +85,31 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: 'ac-system-repair',
     title: 'A/C System Repair',
-    aliases: ['AC repair Kakinada', 'Split & Window AC Repair'],
+    aliases: ['AC repair in Kakinada', 'Split & Window AC Repair'],
     bookingValue: 'A/C system repair',
     category: 'repair',
     categoryLabel: 'Repair & Troubleshooting',
     shortDescription:
-      'Complete fault diagnostics for low cooling, water leakage, frozen coils, PCB errors, and compressor breakdowns.',
+      'Fault diagnosis and repair coordination for low cooling, water leakage, frozen coils, PCB errors, and compressor issues.',
     longDescription:
-      'Our certified technicians provide fast A/C system repair in Kakinada for Split, Window, Inverter, and Tower air conditioners. From coastal salt-air PCB faults and capacitor failures to nitrogen leak testing and refrigerant charging, we restore peak cooling on the first visit.',
+      'Inti Tarun Services connects you with independent local AC technicians in Kakinada for Split, Window, Inverter, and Tower air conditioner repairs. From cooling drops and capacitor faults to PCB checks and leak inspection, technicians discuss findings and pricing directly with you before starting work.',
     image: '/images/services/ac-system-repair.jpg',
-    imageAlt: 'Certified technician inspecting a wall-mounted split AC unit in Kakinada with digital diagnostics',
-    quoteLabel: 'Discuss Directly',
-    badge: 'Most Requested',
+    imageAlt: 'AC technician inspecting a wall-mounted split air conditioner in Kakinada with diagnostic tools',
+    quoteLabel: 'Direct Quote',
+    badge: 'Popular Request',
     keywords: ['cooling', 'water leak', 'pcb', 'compressor', 'split ac', 'window ac', 'gas'],
     whatsIncluded: [
-      'Full electrical, PCB, and thermostat error-code diagnostics',
-      'Compressor ampere draw & capacitor health testing',
-      'Nitrogen/soap gas leak inspection and flare joint tightening',
-      'Indoor drain tray & condensate line unblocking',
-      'Post-repair cooling temperature & airflow verification',
+      'Electrical, PCB, and thermostat error-code inspection',
+      'Compressor ampere draw and capacitor health testing',
+      'Gas leak inspection and flare joint checking',
+      'Indoor drain tray and condensate line clearing',
+      'Post-repair cooling airflow check',
     ],
     commonIssues: [
       'AC running but blowing warm or humid air',
-      'Water dripping down indoor wall unit',
-      'Outdoor unit tripping MCB or refusing to start',
-      'Error codes (E1, E5, CH, F1) blinking on inverter display',
+      'Water dripping down the indoor wall unit',
+      'Outdoor unit tripping the MCB or failing to start',
+      'Error codes blinking on the inverter display',
     ],
     iconName: 'wrench',
   },
@@ -121,23 +121,23 @@ export const SERVICES: ServiceItem[] = [
     category: 'repair',
     categoryLabel: 'Repair & Troubleshooting',
     shortDescription:
-      'Specialized diagnostics and restoration for commercial cassette units, VRV/VRF systems, and central HVAC plants.',
+      'Request independent specialists for commercial cassette units, VRV/VRF systems, and ductable HVAC troubleshooting.',
     longDescription:
-      'Commercial clinics, offices, showrooms, and restaurants across Kakinada rely on uninterrupted cooling. Our HVAC repair specialists service ductable splits, ceiling cassettes, VRV/VRF multi-zone systems, and packaged air conditioning plants with minimal downtime.',
+      'Offices, clinics, showrooms, and commercial spaces in Kakinada can request independent HVAC technicians through Inti Tarun Services. Scope, spare parts, timelines, and pricing for cassette, ductable, or VRV/VRF units are confirmed directly with the assigned technician.',
     image: '/images/services/hvac-repair.jpg',
-    imageAlt: 'HVAC engineer inspecting a commercial ceiling cassette air conditioning unit in Kakinada',
-    quoteLabel: 'Discuss Directly',
+    imageAlt: 'HVAC technician inspecting a commercial ceiling cassette air conditioning unit in Kakinada',
+    quoteLabel: 'Direct Quote',
     keywords: ['commercial', 'central hvac', 'cassette', 'vrf', 'vrv', 'chiller', 'ductable'],
     whatsIncluded: [
-      '3-phase voltage, phase-preventer & inverter drive inspection',
-      'VRV/VRF communication bus & expansion valve troubleshooting',
-      'Cassette drain pump & float switch servicing',
-      'Airflow balancing and static pressure measurement',
+      '3-phase power and inverter drive checks',
+      'VRV/VRF communication and valve troubleshooting',
+      'Cassette drain pump and float switch inspection',
+      'Airflow and static pressure assessment',
     ],
     commonIssues: [
-      'Uneven cooling across office zones or hospital bays',
+      'Uneven cooling across office zones or rooms',
       'Cassette drain pump overflow or ceiling condensation',
-      'High-pressure / low-pressure fault lockouts',
+      'High-pressure or low-pressure fault lockouts',
       'Blower motor vibration or unusual duct noise',
     ],
     iconName: 'cpu',
@@ -150,18 +150,18 @@ export const SERVICES: ServiceItem[] = [
     category: 'repair',
     categoryLabel: 'Repair & Troubleshooting',
     shortDescription:
-      'Precision troubleshooting for heat pumps, reverse-cycle hot & cold ACs, thermostats, and defrost sensor faults.',
+      'Troubleshooting coordination for heat pumps, hot & cold inverter ACs, thermostats, and defrost sensor faults.',
     longDescription:
-      'We diagnose and repair residential and commercial heating systems in Kakinada, including hot-and-cold inverter ACs, commercial heat pumps, reversing valves, and climate-control thermostats so your equipment switches cleanly between cooling and heating modes.',
+      'Connect with independent local technicians in Kakinada for hot-and-cold inverter ACs, heat pumps, reversing valves, and climate-control thermostats. Confirm repair availability and pricing directly before work begins.',
     image: '/images/services/heating-system-repair.jpg',
-    imageAlt: 'Technician calibrating a digital climate thermostat for reverse-cycle heating repair in Kakinada',
-    quoteLabel: 'Discuss Directly',
+    imageAlt: 'Technician checking a digital climate thermostat for reverse-cycle heating repair in Kakinada',
+    quoteLabel: 'Direct Quote',
     keywords: ['heat pump', 'reverse cycle', 'thermostat', 'hot and cold', 'heating'],
     whatsIncluded: [
-      '4-way reversing valve & solenoid coil testing',
-      'Ambient and coil defrost sensor calibration',
-      'Thermostat relay & control board verification',
-      'Safety cutoff and thermal overload inspection',
+      '4-way reversing valve and solenoid coil checks',
+      'Ambient and coil defrost sensor inspection',
+      'Thermostat relay and control board testing',
+      'Safety cutoff and thermal overload checks',
     ],
     commonIssues: [
       'Hot & cold AC stuck in cooling mode',
@@ -173,19 +173,18 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     slug: 'ac-installation',
-    title: 'AC Installation & A/C Installation',
-    aliases: ['A/C installation', 'AC installation', 'Installation', 'AC installation Kakinada'],
+    title: 'AC Installation',
+    aliases: ['A/C installation', 'Split & Window AC Mounting', 'AC installation Kakinada'],
     bookingValue: 'AC installation',
     category: 'installation',
     categoryLabel: 'Installation & Dismantlement',
     shortDescription:
-      'Precision Split, Window, Inverter & Tower AC mounting with spirit-level alignment, copper piping, and vacuuming.',
+      'Connect with local technicians for Split, Window, Inverter & Tower AC mounting, copper piping, and leak checks.',
     longDescription:
-      'Whether you need residential Split A/C installation, Window AC installation, or multi-unit commercial installation in Kakinada, our team follows manufacturer-mandated vacuum purging, torque-tightened copper flare joints, and proper drainage slopes for maximum compressor longevity.',
+      'Need Split, Window, or Inverter AC installation in Kakinada? Inti Tarun Services connects you with independent technicians who handle bracket mounting, copper piping, drainage slope setup, and leak checks. Discuss piping lengths, wall work, and installation charges directly before scheduling.',
     image: '/images/services/ac-installation.jpg',
-    imageAlt: 'Technicians installing a matte-white split inverter AC unit using a precision spirit level in Kakinada',
-    quoteLabel: 'Discuss Directly',
-    badge: 'Vacuum Tested',
+    imageAlt: 'Technicians installing a wall-mounted split inverter AC unit using a spirit level in Kakinada',
+    quoteLabel: 'Direct Quote',
     keywords: [
       'a/c installation',
       'ac installation',
@@ -197,15 +196,15 @@ export const SERVICES: ServiceItem[] = [
       'mounting',
     ],
     whatsIncluded: [
-      'Spirit-level indoor plate anchoring & core-drilled wall routing',
-      'Heavy-duty outdoor bracket mounting with anti-vibration pads',
-      'Rotary vacuum pump air & moisture purging before gas release',
+      'Indoor mounting plate alignment and wall routing',
+      'Outdoor bracket mounting and placement check',
+      'Air/moisture purging (discuss vacuum pump availability directly)',
       'Copper flare joint leak check and drain slope testing',
     ],
     commonIssues: [
-      'Preventing post-installation gas leaks from poor flare nuts',
-      'Ensuring proper indoor tilt so condensate never drips inside',
-      'Clean concealed or PVC-trunked copper pipe routing',
+      'Preventing post-installation gas leaks from poor flare joints',
+      'Maintaining proper indoor tilt to avoid water dripping',
+      'Planning neat copper pipe and drain routing',
     ],
     iconName: 'plug',
   },
@@ -217,21 +216,21 @@ export const SERVICES: ServiceItem[] = [
     category: 'installation',
     categoryLabel: 'Installation & Dismantlement',
     shortDescription:
-      'Zero-loss refrigerant pump-down and damage-free indoor/outdoor unmounting for home or office shifting.',
+      'Refrigerant pump-down and careful indoor/outdoor unmounting for home or office shifting in Kakinada.',
     longDescription:
-      'Moving homes or renovating offices in Kakinada? Our A/C system dismantlement service safely locks all refrigerant gas back into the outdoor condenser via controlled pump-down before disconnecting copper lines, electrical wiring, and wall brackets without damaging walls or coils.',
+      'Moving homes or renovating an office in Kakinada? Request an independent AC technician to perform controlled refrigerant pump-down before disconnecting copper lines, wiring, and mounting brackets.',
     image: '/images/services/ac-system-dismantlement.jpg',
-    imageAlt: 'Technician performing refrigerant pump-down with manifold gauges prior to AC dismantlement in Kakinada',
-    quoteLabel: 'Discuss Directly',
+    imageAlt: 'Technician checking manifold gauges prior to AC dismantlement in Kakinada',
+    quoteLabel: 'Direct Quote',
     keywords: ['uninstallation', 'shifting', 'pump down', 'unmounting', 'relocation'],
     whatsIncluded: [
-      'Full refrigerant pump-down into outdoor compressor unit',
-      'Protective capping of copper valves & pipe ends against moisture',
-      'Damage-free indoor unit, backplate, and outdoor stand removal',
-      'Neatly coiled copper piping ready for re-installation',
+      'Controlled refrigerant pump-down into the outdoor unit (when operational)',
+      'Protective capping of copper valves and pipe ends',
+      'Indoor unit, backplate, and outdoor stand removal',
+      'Coiling copper piping for transport or re-installation',
     ],
     commonIssues: [
-      'Losing expensive R32/R410A refrigerant during careless removal',
+      'Losing refrigerant gas during careless removal',
       'Kinked copper pipes or damaged flare fittings during shifting',
     ],
     iconName: 'arrow-down-up',
@@ -244,95 +243,95 @@ export const SERVICES: ServiceItem[] = [
     category: 'installation',
     categoryLabel: 'Installation & Dismantlement',
     shortDescription:
-      'End-to-end residential and commercial climate control and heat pump setup engineered for year-round comfort.',
+      'Coordinate residential and commercial hot-and-cold AC or heat pump installation with local technicians.',
     longDescription:
-      'From hot-and-cold inverter climate systems to commercial water/air heat pumps in Kakinada, our installation engineers handle load sizing, insulated piping, dedicated electrical protection, and commissioning tests.',
+      'For hot-and-cold inverter climate systems or heat pump installations in Kakinada, share your unit details on WhatsApp so we can connect you with an available independent technician to assess placement, electrical readiness, and pricing.',
     image: '/images/services/heating-system-installation.jpg',
-    imageAlt: 'Modern residential outdoor inverter heat pump unit neatly installed on brackets in Kakinada',
-    quoteLabel: 'Discuss Directly',
+    imageAlt: 'Outdoor inverter heat pump unit installed on wall brackets in Kakinada',
+    quoteLabel: 'Direct Quote',
     keywords: ['climate control', 'heat pump setup', 'all-weather', 'commercial'],
     whatsIncluded: [
-      'Thermal load & placement assessment for optimal airflow',
-      'Insulated refrigerant/hydronic line installation',
-      'MCB & earthing verification with thermostat calibration',
-      'Full heating & cooling cycle commissioning test',
+      'Placement and airflow clearance assessment',
+      'Insulated line routing and mounting checks',
+      'MCB and earthing inspection with thermostat setup',
+      'Basic heating and cooling cycle test',
     ],
     commonIssues: [
-      'Undersized electrical wiring or missing surge protection',
-      'Improper outdoor airflow clearance causing efficiency loss',
+      'Undersized electrical wiring or missing protection',
+      'Restricted outdoor airflow reducing efficiency',
     ],
     iconName: 'thermometer',
   },
   {
     slug: 'ac-system-maintenance',
     title: 'A/C System Maintenance',
-    aliases: ['AC Preventive Maintenance', 'Annual AC Tune-Up'],
+    aliases: ['AC maintenance in Kakinada', 'Annual AC Tune-Up'],
     bookingValue: 'A/C system maintenance',
     category: 'maintenance',
     categoryLabel: 'Maintenance, Cleaning & Air Quality',
     shortDescription:
-      'Preventive seasonal tune-ups, ampere checks, and Annual Maintenance Contracts (AMC) to lower electricity bills.',
+      'Seasonal AC maintenance in Kakinada including coil checks, ampere readings, and drain inspection.',
     longDescription:
-      'Kakinada’s coastal humidity and salt air accelerate coil oxidation and dust buildup. Regular A/C system maintenance keeps evaporator and condenser coils spotless, lowers compressor power draw, and prevents mid-summer breakdowns.',
+      'Kakinada’s coastal humidity and salt air contribute to dust buildup and coil wear. Regular AC maintenance in Kakinada helps keep coils clean, drain lines clear, and cooling reliable. Request an independent technician to discuss routine servicing or multi-visit maintenance options.',
     image: '/images/services/ac-system-maintenance.jpg',
-    imageAlt: 'Technician running preventive AC maintenance checks with a clamp meter in Kakinada',
-    quoteLabel: 'Discuss Directly',
-    badge: 'Saves Power',
-    keywords: ['amc', 'tune-up', 'preventive', 'ampere', 'annual'],
+    imageAlt: 'Technician checking AC maintenance readings with a clamp meter in Kakinada',
+    quoteLabel: 'Direct Quote',
+    badge: 'Seasonal Care',
+    keywords: ['amc', 'tune-up', 'preventive', 'ampere', 'annual', 'maintenance'],
     whatsIncluded: [
-      'Evaporator & condenser heat-transfer coil inspection',
-      'Compressor running amperes & refrigerant pressure check',
-      'Electrical terminal tightening & PCB moisture check',
-      'Customized residential or commercial AMC schedule options',
+      'Evaporator and condenser coil inspection',
+      'Compressor running ampere and basic pressure check',
+      'Electrical terminal and moisture inspection',
+      'Optional multi-visit schedule discussed directly with technician',
     ],
     commonIssues: [
-      'Rising monthly electricity bills from clogged coils',
-      'Sudden summer compressor overheating',
+      'Reduced cooling and higher power draw from clogged coils',
+      'Unexpected summer compressor strain or overheating',
     ],
     iconName: 'shield-check',
   },
   {
     slug: 'hvac-system-maintenance',
     title: 'HVAC System Maintenance',
-    aliases: ['Commercial HVAC AMC', 'VRV / Cassette Maintenance'],
+    aliases: ['Commercial HVAC Maintenance', 'VRV / Cassette Maintenance'],
     bookingValue: 'HVAC system maintenance',
     category: 'maintenance',
     categoryLabel: 'Maintenance, Cleaning & Air Quality',
     shortDescription:
-      'Scheduled preventive maintenance for commercial VRV/VRF, ducted, and cassette HVAC networks in Kakinada.',
+      'Coordinate scheduled maintenance for commercial VRV/VRF, ducted, and cassette HVAC units in Kakinada.',
     longDescription:
-      'Designed for hospitals, IT offices, hotels, and retail showrooms in Kakinada, our HVAC system maintenance program keeps multi-zone climate plants compliant, quiet, and energy-efficient year-round.',
+      'Businesses, clinics, and offices in Kakinada can request independent HVAC technicians for periodic checks across cassette, ductable, and multi-zone VRV/VRF systems. Confirm maintenance scope, frequency, and pricing directly with the technician.',
     image: '/images/services/hvac-system-maintenance.jpg',
-    imageAlt: 'Commercial VRV and VRF HVAC rooftop units undergoing scheduled maintenance inspection in Kakinada',
-    quoteLabel: 'Discuss Directly',
+    imageAlt: 'Commercial VRV and VRF outdoor HVAC units undergoing inspection in Kakinada',
+    quoteLabel: 'Direct Quote',
     keywords: ['hvac maintenance', 'commercial amc', 'cassette', 'ductable', 'vrv'],
     whatsIncluded: [
-      'Quarterly or bi-annual commercial HVAC inspection logs',
-      'AHU/FCU belt tension, bearing, and drain pan treatment',
-      'Condenser fin chemical-safe wash & pressure calibration',
-      'Priority emergency response SLA for commercial clients',
+      'Scheduled commercial HVAC inspection planning',
+      'Drain pan, belt, and bearing visual checks',
+      'Condenser fin rinsing and airflow verification',
+      'Direct service terms agreed with the technician',
     ],
     commonIssues: [
-      'High commercial kWh consumption during peak afternoon hours',
-      'Foul air circulation in multi-room ducted setups',
+      'Rising electricity consumption during peak afternoon heat',
+      'Stale airflow in multi-room ducted setups',
     ],
     iconName: 'settings',
   },
   {
     slug: 'ac-services-cleaning',
     title: 'A/C Services & Cleaning',
-    aliases: ['A/C services', 'Cleaning', 'Foam-Jet AC Cleaning Kakinada'],
+    aliases: ['AC service in Kakinada', 'Foam-Jet AC Cleaning'],
     bookingValue: 'A/C services',
     category: 'maintenance',
     categoryLabel: 'Maintenance, Cleaning & Air Quality',
     shortDescription:
-      'Mess-free foam-jet high-pressure wash with protective jacket for indoor evaporator coils, blower, and drain tray.',
+      'Foam-jet indoor coil wash, blower cleaning, and drain line flushing for Split and Window ACs.',
     longDescription:
-      'Our flagship A/C services & deep cleaning package uses a waterproof indoor service jacket and high-pressure foam-jet pump to strip away trapped dust, mold, and coastal grime from blower wheels and cooling fins—boosting airflow and cooling speed.',
+      'Looking for deep AC service in Kakinada? Connect with independent local technicians for foam-jet cleaning of indoor cooling fins, blower wheels, drain trays, and outdoor condenser coils. Confirm exact cleaning method and protective cover availability directly before the visit.',
     image: '/images/services/ac-services-cleaning.jpg',
-    imageAlt: 'Technician performing mess-free foam-jet AC deep cleaning with waterproof service jacket in Kakinada',
-    quoteLabel: 'Discuss Directly',
-    badge: 'Best Seller',
+    imageAlt: 'Technician performing foam-jet AC coil cleaning with a service jacket in Kakinada',
+    quoteLabel: 'Direct Quote',
+    badge: 'Frequently Requested',
     keywords: [
       'a/c services',
       'cleaning',
@@ -343,13 +342,13 @@ export const SERVICES: ServiceItem[] = [
       'jet service',
     ],
     whatsIncluded: [
-      'Waterproof service jacket setup protecting walls & furniture',
-      'Anti-bacterial foam spray + high-pressure jet coil wash',
-      'Blower wheel, louver, and drain line pressure flush',
-      'Outdoor condenser unit deep rinse & airflow verification',
+      'Indoor coil cleaning (request jacketed foam-jet wash when booking)',
+      'Filter wash and blower wheel dust removal',
+      'Drain tray and outlet pipe flushing',
+      'Outdoor condenser rinse and airflow check',
     ],
     commonIssues: [
-      'Weak airflow even at maximum fan speed',
+      'Weak airflow even at high fan speed',
       'Musty or damp smell when turning on the AC',
       'Algae blockage causing indoor water dripping',
     ],
@@ -358,54 +357,54 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: 'ac-system-vent-cleaning',
     title: 'A/C System Vent Cleaning',
-    aliases: ['AC Vent & Duct Sanitization', 'Airflow Cleaning'],
+    aliases: ['AC Vent & Duct Cleaning', 'Airflow Cleaning'],
     bookingValue: 'A/C system vent cleaning',
     category: 'maintenance',
     categoryLabel: 'Maintenance, Cleaning & Air Quality',
     shortDescription:
-      'Deep sanitization of air vents, louvers, and ducting to remove mold, coastal salt buildup, and stale odors.',
+      'Cleaning of air vents, louvers, and accessible duct grilles to reduce dust buildup and stale odors.',
     longDescription:
-      'Dust, allergens, and coastal moisture settle deep inside AC vents, plenums, and supply ducts. Our A/C system vent cleaning service sanitizes every vent path and grille so your family or staff breathe crisp, odor-free air.',
+      'Dust and coastal moisture collect inside AC vents, louvers, and supply grilles over time. Request an independent local technician in Kakinada to inspect and clean accessible vents and grilles to help improve indoor airflow freshness.',
     image: '/images/services/ac-system-vent-cleaning.jpg',
-    imageAlt: 'Technician sanitizing architectural ceiling AC air vents and louvers in Kakinada',
-    quoteLabel: 'Discuss Directly',
+    imageAlt: 'Technician cleaning ceiling AC air vents and louvers in Kakinada',
+    quoteLabel: 'Direct Quote',
     keywords: ['duct sanitization', 'airflow', 'smell', 'mold', 'vent', 'coastal'],
     whatsIncluded: [
-      'Removal & deep sanitization of supply grilles and louvers',
-      'HEPA vacuum extraction of settled dust in accessible ducts',
-      'Food-grade anti-microbial mist treatment for odor control',
-      'Airflow velocity check across registers',
+      'Inspection and cleaning of accessible supply grilles and louvers',
+      'Removal of visible settled dust in reachable vent housings',
+      'Optional odor-control cleaning discussed directly',
+      'Basic airflow check across vents',
     ],
     commonIssues: [
-      'Dust particles blowing out of AC vents onto furniture',
-      'Allergy flare-ups or persistent stale odor indoors',
+      'Dust particles blowing from AC vents',
+      'Persistent stale odor when the unit starts',
     ],
     iconName: 'wind',
   },
   {
     slug: 'ac-filter-replacement',
     title: 'A/C Filter Replacement',
-    aliases: ['HEPA & Carbon AC Filter Replacement'],
+    aliases: ['Anti-Dust & Carbon AC Filter Replacement'],
     bookingValue: 'A/C filter replacement',
     category: 'maintenance',
     categoryLabel: 'Maintenance, Cleaning & Air Quality',
     shortDescription:
-      'Genuine anti-dust, PM2.5 HEPA, and activated carbon filter replacements for cleaner indoor breathing air.',
+      'Replacement of damaged mesh screens or compatible anti-dust, PM2.5, and carbon AC filters.',
     longDescription:
-      'Torn mesh filters or saturated PM2.5/carbon cartridges restrict airflow and let fine dust coat your evaporator coil. We supply and fit exact-size OEM and upgraded anti-dust, HEPA, and activated carbon filters for all major AC brands in Kakinada.',
+      'Torn mesh filters or worn PM2.5/carbon inserts restrict airflow and let fine dust reach the evaporator coil. Share your AC brand and model on WhatsApp to check replacement filter compatibility and pricing with an independent local technician.',
     image: '/images/services/ac-filter-replacement.jpg',
-    imageAlt: 'Technician fitting a clean pleated HEPA anti-dust filter into a split AC unit in Kakinada',
-    quoteLabel: 'Discuss Directly',
+    imageAlt: 'Technician fitting a clean pleated air filter into a split AC unit in Kakinada',
+    quoteLabel: 'Direct Quote',
     keywords: ['hepa', 'carbon filter', 'anti-dust', 'air quality', 'mesh'],
     whatsIncluded: [
-      'Filter sizing & compatibility match for your AC brand/model',
-      'Sanitization of filter housing bay before new installation',
-      'Anti-dust pre-filter, PM2.5, or activated carbon options',
-      'Post-replacement airflow & coil intake check',
+      'Filter sizing and model compatibility check',
+      'Basic cleaning of the filter bay before fitting',
+      'Mesh, anti-dust, or compatible filter options (subject to stock)',
+      'Post-replacement airflow check',
     ],
     commonIssues: [
       'Cracked or warped indoor mesh screens letting dust into coils',
-      'Heavy road dust and coastal humidity across Kakinada homes',
+      'Heavy dust accumulation reducing indoor airflow',
     ],
     iconName: 'filter',
   },
@@ -417,28 +416,28 @@ export const SERVICES: ServiceItem[] = [
     category: 'maintenance',
     categoryLabel: 'Maintenance, Cleaning & Air Quality',
     shortDescription:
-      'Annual safety inspection, coil calibration, and electrical load testing for reliable heating efficiency.',
+      'Routine inspection, coil cleaning, and electrical checks for heat pumps and hot & cold ACs.',
     longDescription:
-      'Keep your heat pump or dual-climate heating system operating safely and efficiently with scheduled electrical load checks, sensor calibration, coil cleaning, and safety limit verification across Kakinada.',
+      'Request an independent local technician in Kakinada for seasonal checks of your heat pump or dual-climate heating system, including sensor verification, coil cleaning, and electrical safety inspection.',
     image: '/images/services/heating-system-maintenance.jpg',
-    imageAlt: 'HVAC engineer conducting thermal inspection and annual heating system maintenance in Kakinada',
-    quoteLabel: 'Discuss Directly',
+    imageAlt: 'Technician conducting a routine heating system maintenance check in Kakinada',
+    quoteLabel: 'Direct Quote',
     keywords: ['annual check', 'safety', 'calibration', 'heating tune-up'],
     whatsIncluded: [
-      'Heating element / heat pump coil inspection & cleaning',
-      'Safety limit switch and thermostat accuracy testing',
-      'Wiring insulation & breaker load verification',
-      'Complete operational cycle report',
+      'Heat pump coil inspection and cleaning',
+      'Safety switch and thermostat function checks',
+      'Wiring insulation and breaker visual inspection',
+      'Basic operational heating/cooling test',
     ],
     commonIssues: [
-      'Slow warm-up cycles or erratic thermostat cycling',
-      'Dust accumulation causing burning smell on initial startup',
+      'Slow warm-up cycles or uneven thermostat cycling',
+      'Dust odor when first switching to heating mode',
     ],
     iconName: 'settings',
   },
 ];
 
-// All 15 exact requested service names for catalogs, booking selector, footer & schema
+// Keep booking selector options comprehensive while avoiding duplicate footer links
 export const ALL_15_SERVICES: { label: string; slug: string }[] = [
   { label: 'A/C installation', slug: 'ac-installation' },
   { label: 'A/C filter replacement', slug: 'ac-filter-replacement' },
@@ -457,6 +456,14 @@ export const ALL_15_SERVICES: { label: string; slug: string }[] = [
   { label: 'HVAC repair', slug: 'hvac-repair' },
 ];
 
+// Unique service catalog links for footer & structured data (no duplicate URLs)
+export const UNIQUE_FOOTER_SERVICES: { label: string; slug: string }[] = SERVICES.map(
+  (service) => ({
+    label: service.title,
+    slug: service.slug,
+  })
+);
+
 export const BRANDS: string[] = [
   'LG',
   'Daikin',
@@ -472,30 +479,51 @@ export const BRANDS: string[] = [
   'Panasonic',
 ];
 
+export const HOW_IT_WORKS_STEPS = [
+  {
+    step: '01',
+    title: 'Submit Details via WhatsApp or Call',
+    description:
+      'Share your AC issue, unit type, location in Kakinada, and preferred time slot using the form, WhatsApp, or phone.',
+  },
+  {
+    step: '02',
+    title: 'Connect With a Local Technician',
+    description:
+      'Inti Tarun Services coordinates your request with an available independent AC technician in Kakinada.',
+  },
+  {
+    step: '03',
+    title: 'Confirm Pricing Before Work Begins',
+    description:
+      'Discuss the inspection findings, spare part options, and total charges directly with the technician before approving any repair.',
+  },
+];
+
 export const VALUE_PROPS = [
   {
-    title: '60-Minute Express Response',
+    title: 'Simple Referral Process',
     description:
-      'Dedicated mobile service teams operating all over Kakinada reach your doorstep fast.',
-    metric: '< 60 Mins',
+      'Send one WhatsApp message instead of calling around—we coordinate your request with an available independent AC technician.',
+    metric: 'WhatsApp First',
   },
   {
-    title: 'Upfront Direct Quotes',
+    title: 'Direct Pricing Discussions',
     description:
-      'Discuss pricing directly with our technician before any work begins—zero hidden charges or surprise add-ons.',
-    metric: 'Direct Quote',
+      'No misleading online price lists. Confirm inspection charges, repair quotes, and spare parts directly before work begins.',
+    metric: 'Upfront Talk',
   },
   {
-    title: 'Genuine OEM Spare Parts',
+    title: 'Multi-Brand Request Support',
     description:
-      'We use brand-approved capacitors, copper piping, sensors, and refrigerants for reliable, long-lasting cooling performance.',
-    metric: '100% Genuine',
+      'Submit requests for Split, Window, Inverter, Cassette, and commercial HVAC systems across common home and office brands.',
+    metric: 'All AC Types',
   },
   {
-    title: 'Foam-Jet Deep Cleaning Tech',
+    title: 'Built for Kakinada Conditions',
     description:
-      'Zero-mess waterproof service jacket + high-pressure foam-jet wash restores airflow and boosts cooling efficiency up to 30%.',
-    metric: '+30% Cooling',
+      'Focused on coastal humidity concerns like clogged drain lines, dusty cooling fins, low cooling, and outdoor unit wear.',
+    metric: 'Local Focus',
   },
 ];
 
@@ -503,49 +531,49 @@ export const PACKAGE_TIERS: PackageTier[] = [
   {
     id: 'foam-jet',
     name: 'Foam-Jet AC Service & Cleaning',
-    subtitle: 'Ideal for Split & Window ACs before or during peak Kakinada summer',
+    subtitle: 'Request coil wash, blower cleaning, and drain line flushing for Split & Window ACs',
     quoteLabel: 'Discuss Directly',
-    unit: 'Custom quote per unit via call or WhatsApp',
-    badge: 'Most Popular',
+    unit: 'Pricing confirmed directly with the technician',
+    badge: 'Popular Request',
     highlighted: true,
     bookingService: 'A/C services',
     features: [
-      'Waterproof jacket mess-free indoor coil wash',
-      'Anti-dust filter check & deep sanitization',
-      'Drain pipe & tray flush to prevent water dripping',
-      'Outdoor condenser high-pressure jet rinse',
-      'Cooling temperature & airflow check',
+      'Indoor evaporator coil & blower cleaning',
+      'Filter wash and basic airflow check',
+      'Drain tray and outlet pipe clearing',
+      'Outdoor condenser rinse (subject to safe access)',
+      'Confirm protective jacket wash availability upfront',
     ],
   },
   {
     id: 'install-dismantle',
     name: 'AC Installation / Dismantlement',
-    subtitle: 'Safe mounting or zero-gas-loss unmounting for shifting homes',
+    subtitle: 'Request Split or Window AC mounting, shifting, or pump-down unmounting',
     quoteLabel: 'Discuss Directly',
-    unit: 'Quoted based on AC type & site piping',
+    unit: 'Depends on AC type, wall work & copper piping',
     bookingService: 'AC installation',
     features: [
-      'Refrigerant pump-down before dismantlement',
-      'Spirit-level indoor bracket & outdoor mounting',
-      'Vacuum pump air purging on every installation',
-      'Copper flare joint & gas leak pressure test',
-      'Complete post-installation cooling & drainage check',
+      'Refrigerant pump-down discussion before dismantlement',
+      'Indoor plate and outdoor bracket mounting',
+      'Copper piping and flare joint leak check',
+      'Drain slope alignment check',
+      'Confirm materials & extra piping charges directly',
     ],
   },
   {
     id: 'amc-plan',
-    name: 'Annual Maintenance Plan (AMC)',
-    subtitle: 'Complete peace of mind for homes, clinics, offices & commercial spaces',
+    name: 'Seasonal Maintenance & AMC Inquiry',
+    subtitle: 'Ask about periodic AC maintenance for homes, clinics, offices & shops',
     quoteLabel: 'Discuss Directly',
-    unit: 'Tailored residential & commercial plans',
-    badge: 'Best Value',
+    unit: 'Scope and terms agreed directly with technician',
+    badge: 'Homes & Offices',
     bookingService: 'A/C system maintenance',
     features: [
-      '2 scheduled Foam-Jet deep services per year',
-      'Priority emergency breakdown visits (< 2 hrs)',
-      'Zero inspection & visiting fees all year',
-      'Priority discounted rates on spares & refrigerant top-ups',
-      'Pre-monsoon anti-corrosion coil protection check',
+      'Periodic cleaning and coil inspection planning',
+      'Drain line clearing before humid/monsoon months',
+      'Electrical terminal and basic ampere checks',
+      'Outdoor unit clearance and salt-air wear checks',
+      'Custom frequency discussed directly on WhatsApp',
     ],
   },
 ];
@@ -554,22 +582,22 @@ export const KAKINADA_COVERAGE_HIGHLIGHTS = [
   {
     title: 'Residential Homes & Apartments',
     description:
-      'Doorstep Split, Window, and Inverter AC repair, foam-jet cleaning, and installation all over Kakinada.',
+      'Request doorstep Split, Window, and Inverter AC repair, cleaning, and installation across Kakinada.',
   },
   {
     title: 'Clinics, Offices & Showrooms',
     description:
-      'Commercial cassette, ductable, and VRV/VRF HVAC troubleshooting and preventive AMC across Kakinada.',
+      'Submit commercial cassette, ductable, and VRV/VRF HVAC repair or maintenance inquiries in Kakinada.',
   },
   {
-    title: 'Coastal & High-Humidity Protection',
+    title: 'Coastal Humidity Focus',
     description:
-      'Anti-corrosion coil cleaning, drain flushing, and nitrogen leak checks tailored for Kakinada weather.',
+      'Help connecting with technicians for clogged drains, dusty coils, weak cooling, and rust-prone outdoor units.',
   },
   {
-    title: 'All Over Kakinada Dispatch',
+    title: 'Independent Local Coordination',
     description:
-      'Mobile technician vans covering every residential colony, commercial road, and suburb in Kakinada.',
+      'Visits are scheduled based on independent technician availability across Kakinada, Andhra Pradesh.',
   },
 ];
 
@@ -588,29 +616,29 @@ export const PARTNER_SERVICES = [
 
 export const FAQS: FaqItem[] = [
   {
-    question: 'How much does AC gas refilling cost in Kakinada?',
+    question: 'Is Inti Tarun Services a repair shop or a referral service?',
     answer:
-      'Gas refilling charges depend on your AC tonnage, refrigerant type (R32, R410A, or R22), and whether a full refill or top-up is required. Please discuss directly with our team on call or WhatsApp for a clear estimate. Before adding gas, our technician always performs a nitrogen/soap leak test and seals any flare or coil leak first.',
+      'Inti Tarun Services (AC Repair Kakinada) is a local technician referral and coordination service based in Kakinada. We do not operate a physical repair shop or employ in-house staff. When you send a request via WhatsApp or call, we connect you with an available independent local AC technician who handles inspection, pricing, parts, and repair directly.',
+  },
+  {
+    question: 'How do I know the cost for AC repair, gas refilling, or cleaning?',
+    answer:
+      'Charges vary depending on your AC type, tonnage, fault, refrigerant type (such as R32, R410A, or R22), and any spare parts or piping required. You discuss the scope, inspection fee, and repair quote directly with the independent technician before approving any work.',
   },
   {
     question: 'Why is water dripping from my indoor Split AC unit?',
     answer:
-      'In Kakinada’s humid coastal weather, algae and dust frequently clog the drain tray and outlet pipe, causing water to overflow indoors. Improper indoor tilt or frozen evaporator coils due to low gas can also cause dripping. Our Foam-Jet AC Service clears the entire drain line under pressure and restores proper drainage.',
+      'In Kakinada’s humid weather, dust and algae commonly clog the drain tray or outlet pipe, causing water to overflow indoors. Improper indoor tilt or iced-over coils can also cause dripping. A technician can inspect the drain line, coil condition, and unit alignment during a service visit.',
   },
   {
-    question: 'How are AC installation and uninstallation charges calculated?',
+    question: 'How does scheduling an AC technician in Kakinada work?',
     answer:
-      'Installation and dismantlement costs vary depending on AC type (Split, Window, or Cassette), wall mounting height, copper piping length, core cutting, or outdoor stand requirements. Discuss directly with us on call or WhatsApp with your unit details, and we will share a transparent quote upfront before scheduling.',
+      'Fill in the service request form on this page or message us directly on WhatsApp with your location, AC type, and issue. Once we receive your request, we check availability with independent local technicians and connect you so you can confirm the visit timing directly.',
   },
   {
-    question: 'What does your Annual Maintenance Contract (AMC) cover?',
+    question: 'Which AC brands and types can I request service for?',
     answer:
-      'Our AMC covers 2 scheduled Foam-Jet deep services per year, zero visiting fees on breakdown calls, priority 2-hour dispatch during peak summer, and preferred rates on spare parts or refrigerant top-ups. Discuss directly with our coordinator to customize an AMC plan for your home, clinic, or office.',
-  },
-  {
-    question: 'Which AC brands and models do you repair and install in Kakinada?',
-    answer:
-      'We service and install all major residential and commercial brands in Kakinada, including LG, Daikin, Voltas, Samsung, Lloyd, Blue Star, Carrier, Hitachi, Mitsubishi Electric, Whirlpool, O General, and Panasonic—covering Split, Inverter, Window, Cassette, Tower, and Central HVAC systems.',
+      'You can submit repair, cleaning, installation, or AC maintenance requests for common residential and commercial brands—including LG, Daikin, Voltas, Samsung, Lloyd, Blue Star, Carrier, Hitachi, Mitsubishi Electric, Whirlpool, O General, and Panasonic—covering Split, Inverter, Window, Cassette, and ductable HVAC units. Brand-specific part availability is confirmed by the independent technician.',
   },
 ];
 
@@ -622,7 +650,7 @@ export const AC_TYPES = [
 ] as const;
 
 export const TIME_SLOTS = [
-  'Immediate / Within 2 Hours',
+  'Earliest Available Today',
   'Today Evening',
   'Tomorrow Morning',
 ] as const;

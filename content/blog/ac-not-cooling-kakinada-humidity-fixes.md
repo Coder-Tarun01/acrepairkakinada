@@ -31,5 +31,5 @@ If you notice ice forming on the copper pipes or hear a hissing sound, your unit
 ## 5. Clogged Drain Pipe
 High humidity creates more condensation. A blocked drain line can cause water leakage indoors and trigger cooling cut-offs.
 
-## Need Same-Day AC Service in Kakinada?
-If quick checks do not fix the issue, our certified technicians offer same-day doorstep inspection, foam-jet cleaning, and genuine spare parts across Kakinada (Mon–Sun, 7:00 AM – 10:00 PM).
+## Need AC Service in Kakinada?
+If quick checks do not fix the issue, [Inti Tarun Services](/) can connect you with an available independent local technician for [AC repair in Kakinada](/services/ac-system-repair), [foam-jet AC cleaning](/services/ac-services-cleaning), or [seasonal AC maintenance](/services/ac-system-maintenance) (inquiry hours: Mon–Sun, 7:00 AM – 10:00 PM). You can [send your request via WhatsApp](/#booking) or browse related troubleshooting tips like our [guide to AC water leakage in Kakinada](/blog/ac-water-leakage-kakinada-causes-solutions).

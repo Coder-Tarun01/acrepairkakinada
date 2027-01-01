@@ -145,26 +145,26 @@ export default function BlogIndexPage() {
           <div className="mt-16 rounded-3xl bg-[#0B192C] text-white p-8 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
               <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                Need fast AC service in Kakinada?
+                Need AC repair in Kakinada?
               </h2>
-              <p className="text-slate-300 text-sm sm:text-base">
-                Speak directly with our certified technicians for repair diagnosis, foam-jet
-                deep cleaning, or custom installation quotes.
+              <p className="text-slate-200 text-sm sm:text-base">
+                Contact {SITE_CONFIG.businessName} on WhatsApp or call to connect with an available
+                independent local AC technician.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
               <a
                 href={SITE_CONFIG.phoneHref}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0EA5E9] hover:bg-[#0284C7] text-white text-sm font-bold transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0369A1] hover:bg-[#075985] text-white text-sm font-bold transition-colors"
               >
                 <Phone className="w-4 h-4" />
-                Call Now
+                {SITE_CONFIG.phoneDisplay}
               </a>
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#14B8A6] hover:bg-[#0D9488] text-white text-sm font-bold transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-bold transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
                 WhatsApp Us

@@ -6,7 +6,7 @@ export const size = {
 };
 
 export const contentType = 'image/png';
-export const alt = 'AC Repair Kakinada — Certified AC, Heating & HVAC Specialists';
+export const alt = 'AC Repair in Kakinada — Inti Tarun Services';
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -42,23 +42,23 @@ export default function OpenGraphImage() {
               background: '#14B8A6',
             }}
           />
-          <span>acrepairinkakinada.taruninti.in</span>
+          <span>Inti Tarun Services • acrepairinkakinada.taruninti.in</span>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <div
             style={{
-              fontSize: '60px',
+              fontSize: '64px',
               fontWeight: 800,
               lineHeight: 1.12,
               letterSpacing: '-0.02em',
             }}
           >
-            AC Repair, Installation &amp; HVAC Services in Kakinada
+            AC Repair in Kakinada
           </div>
           <div style={{ fontSize: '28px', color: '#CBD5E1', lineHeight: 1.4 }}>
-            Same-day doorstep arrival in 60 mins • Split, Window &amp; Commercial HVAC • Genuine
-            Spare Parts
+            Connecting you with independent local AC technicians for repair, cleaning, installation
+            &amp; maintenance.
           </div>
         </div>
 
@@ -72,13 +72,13 @@ export default function OpenGraphImage() {
         >
           <span
             style={{
-              background: '#14B8A6',
+              background: '#0F766E',
               color: '#FFFFFF',
               padding: '12px 24px',
               borderRadius: '12px',
             }}
           >
-            4.9 / 5 Google Rated
+            Request via WhatsApp
           </span>
           <span
             style={{
@@ -88,7 +88,7 @@ export default function OpenGraphImage() {
               borderRadius: '12px',
             }}
           >
-            Discuss Directly for Custom Quote
+            Direct Quotes With Technicians
           </span>
         </div>
       </div>

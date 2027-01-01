@@ -16,16 +16,16 @@ import { Reveal } from '@/components/Reveal';
 import { buildBreadcrumbSchema } from '@/lib/schema';
 
 export const metadata: Metadata = {
-  title: 'Contact AC Repair Kakinada | Book Doorstep AC & HVAC Service',
+  title: 'Contact Us — Book AC Service in Kakinada',
   description:
-    'Contact AC Repair Kakinada for same-day AC repair, installation, foam-jet cleaning, and HVAC maintenance all over Kakinada, Andhra Pradesh. Reach us directly by phone, WhatsApp, or online request.',
+    'Contact Inti Tarun Services for AC repair, cleaning, installation, and maintenance requests in Kakinada. Reach us by phone, WhatsApp, or our request form.',
   alternates: {
     canonical: `${SITE_CONFIG.siteUrl}/contact`,
   },
   openGraph: {
-    title: 'Contact AC Repair Kakinada | All Over Kakinada Dispatch',
+    title: 'Contact Inti Tarun Services | AC Repair in Kakinada',
     description:
-      'Discuss directly on call or WhatsApp, or book certified doorstep AC & HVAC technicians all over Kakinada.',
+      'Contact Inti Tarun Services on call or WhatsApp to connect with independent local AC technicians in Kakinada.',
     url: `${SITE_CONFIG.siteUrl}/contact`,
   },
 };
@@ -39,17 +39,17 @@ export default function ContactPage() {
   const contactPageSchema = {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
-    name: 'Contact AC Repair Kakinada',
+    name: `Contact ${SITE_CONFIG.businessName} — ${SITE_CONFIG.brandName}`,
     url: `${SITE_CONFIG.siteUrl}/contact`,
     description:
-      'Contact AC Repair Kakinada for AC repair, installation, cleaning, and HVAC service requests all over Kakinada, Andhra Pradesh.',
+      'Contact Inti Tarun Services to request independent local AC technicians for repair, installation, cleaning, and maintenance in Kakinada.',
     mainEntity: {
-      '@id': `${SITE_CONFIG.siteUrl}/#business`,
+      '@id': `${SITE_CONFIG.siteUrl}/#organization`,
     },
   };
 
   const whatsappUrl = buildWhatsAppUrl(
-    'Hello AC Repair Kakinada! I would like to discuss an AC or HVAC service in Kakinada.'
+    'Hello Inti Tarun Services! I would like to request an AC technician in Kakinada.'
   );
 
   return (
@@ -72,34 +72,33 @@ export default function ContactPage() {
               <span className="text-[#38BDF8] font-semibold">Contact</span>
             </nav>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#14B8A6]/20 text-[#14B8A6] text-xs font-bold mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#14B8A6]/20 text-[#5EEAD4] text-xs font-bold mb-4">
               <ShieldCheck className="w-4 h-4" />
-              <span>All Over Kakinada • 7 Days a Week</span>
+              <span>Local Technician Referral • No Physical Shop</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
-              Contact AC Repair Kakinada
+              Contact {SITE_CONFIG.businessName}
             </h1>
-            <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">
-              Need fast AC repair, installation, foam-jet cleaning, or HVAC support anywhere in
-              Kakinada? Discuss your requirement directly with our team on call or WhatsApp, or
-              submit a quick booking request below.
+            <p className="mt-4 text-base sm:text-lg text-slate-200 leading-relaxed">
+              Need AC repair, cleaning, installation, or maintenance in Kakinada? Call or message{' '}
+              {SITE_CONFIG.businessName} on WhatsApp, or prepare your request details below so we
+              can connect you with an available independent local AC technician.
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3.5">
               <a
                 href={SITE_CONFIG.phoneHref}
-                aria-label="Call AC Repair Kakinada"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0EA5E9] hover:bg-[#0284C7] text-white text-sm font-bold transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0369A1] hover:bg-[#075985] text-white text-sm font-bold transition-colors"
               >
                 <Phone className="w-4 h-4" />
-                <span>Call Now</span>
+                <span>{SITE_CONFIG.phoneDisplay}</span>
               </a>
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#14B8A6] hover:bg-[#0D9488] text-white text-sm font-bold transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-bold transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Message on WhatsApp</span>
@@ -108,7 +107,7 @@ export default function ContactPage() {
                 href="#booking"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-sm font-semibold transition-colors"
               >
-                <span>Quick Booking Form</span>
+                <span>WhatsApp Request Form</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
             </div>
@@ -131,10 +130,10 @@ export default function ContactPage() {
                 </div>
                 <h2 className="text-base font-bold text-[#0F172A]">Direct Phone Support</h2>
                 <p className="mt-1.5 text-sm text-[#475569]">
-                  Tap to call our Kakinada service coordinator directly for immediate assistance.
+                  Call to share your AC issue and location in Kakinada for technician coordination.
                 </p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#0284C7]">
-                  <span>Call Now</span>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#0369A1]">
+                  <span>{SITE_CONFIG.phoneDisplay}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </a>

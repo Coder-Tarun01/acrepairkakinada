@@ -1,75 +1,86 @@
 import {
-  ALL_15_SERVICES,
   FAQS,
+  SERVICES,
   SITE_CONFIG,
   type FaqItem,
   type ServiceItem,
 } from '@/data/siteData';
 import type { BlogPostSummary } from './blog-utils';
 
-export function buildHvacBusinessSchema() {
+/**
+ * Accurate structured data for Inti Tarun Services:
+ * A local technician referral and coordination service without a physical shop
+ * or in-house employees. No unverified ratings, review counts, or fake geo pins.
+ */
+export function buildBusinessSchema() {
   return {
     '@context': 'https://schema.org',
-    '@type': ['HVACBusiness', 'LocalBusiness'],
-    '@id': `${SITE_CONFIG.siteUrl}/#business`,
-    name: SITE_CONFIG.brandName,
+    '@type': 'Organization',
+    '@id': `${SITE_CONFIG.siteUrl}/#organization`,
+    name: SITE_CONFIG.businessName,
+    alternateName: SITE_CONFIG.brandName,
     url: SITE_CONFIG.siteUrl,
     telephone: SITE_CONFIG.phoneDisplay,
     email: SITE_CONFIG.email,
     logo: `${SITE_CONFIG.siteUrl}/my%20logo.png`,
-    image: `${SITE_CONFIG.siteUrl}/hero-living-room.jpg`,
-    priceRange: 'Discuss Directly (Custom Quote)',
-    description:
-      'Certified residential and commercial AC repair, AC installation, foam-jet cleaning, vent sanitization, and HVAC maintenance all over Kakinada, Andhra Pradesh.',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: SITE_CONFIG.hubAddress.locality,
-      addressRegion: SITE_CONFIG.hubAddress.region,
-      addressCountry: SITE_CONFIG.hubAddress.country,
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: SITE_CONFIG.geo.latitude,
-      longitude: SITE_CONFIG.geo.longitude,
-    },
+    description: SITE_CONFIG.businessModelSummary,
     areaServed: {
       '@type': 'City',
-      name: 'Kakinada, Andhra Pradesh',
+      name: 'Kakinada',
+      containedInPlace: {
+        '@type': 'AdministrativeArea',
+        name: 'Andhra Pradesh',
+      },
     },
-    openingHoursSpecification: [
+    contactPoint: [
       {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: [
-          'Monday',
-          'Tuesday',
-          'Wednesday',
-          'Thursday',
-          'Friday',
-          'Saturday',
-          'Sunday',
-        ],
-        opens: SITE_CONFIG.openingHours24h.opens,
-        closes: SITE_CONFIG.openingHours24h.closes,
+        '@type': 'ContactPoint',
+        telephone: SITE_CONFIG.phoneDisplay,
+        contactType: 'customer service',
+        areaServed: 'IN',
+        availableLanguage: ['en', 'te'],
+        hoursAvailable: {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: [
+            'Monday',
+            'Tuesday',
+            'Wednesday',
+            'Thursday',
+            'Friday',
+            'Saturday',
+            'Sunday',
+          ],
+          opens: SITE_CONFIG.openingHours24h.opens,
+          closes: SITE_CONFIG.openingHours24h.closes,
+        },
       },
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'AC, Heating & HVAC Services All Over Kakinada',
-      itemListElement: ALL_15_SERVICES.map((srv, index) => ({
+      name: 'AC, Heating & HVAC Technician Referral Services in Kakinada',
+      itemListElement: SERVICES.map((srv, index) => ({
         '@type': 'Offer',
         position: index + 1,
         itemOffered: {
           '@type': 'Service',
-          name: srv.label,
+          name: srv.title,
           url: `${SITE_CONFIG.siteUrl}/services/${srv.slug}`,
-          areaServed: 'All Over Kakinada, Andhra Pradesh',
+          areaServed: 'Kakinada, Andhra Pradesh',
         },
       })),
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '480',
+  };
+}
+
+export function buildWebSiteSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE_CONFIG.siteUrl}/#website`,
+    url: SITE_CONFIG.siteUrl,
+    name: `${SITE_CONFIG.businessName} — ${SITE_CONFIG.brandName}`,
+    publisher: {
+      '@id': `${SITE_CONFIG.siteUrl}/#organization`,
     },
   };
 }
@@ -83,24 +94,19 @@ export function buildServiceSchema(service: ServiceItem) {
     description: service.longDescription,
     image: `${SITE_CONFIG.siteUrl}${service.image}`,
     url: `${SITE_CONFIG.siteUrl}/services/${service.slug}`,
-    provider: {
-      '@type': 'HVACBusiness',
-      '@id': `${SITE_CONFIG.siteUrl}/#business`,
-      name: SITE_CONFIG.brandName,
+    broker: {
+      '@type': 'Organization',
+      '@id': `${SITE_CONFIG.siteUrl}/#organization`,
+      name: SITE_CONFIG.businessName,
       telephone: SITE_CONFIG.phoneDisplay,
       url: SITE_CONFIG.siteUrl,
     },
     areaServed: {
       '@type': 'City',
-      name: 'Kakinada, Andhra Pradesh',
-    },
-    offers: {
-      '@type': 'Offer',
-      availability: 'https://schema.org/InStock',
-      priceSpecification: {
-        '@type': 'PriceSpecification',
-        priceCurrency: 'INR',
-        description: 'Discuss directly on call or WhatsApp for a custom quote',
+      name: 'Kakinada',
+      containedInPlace: {
+        '@type': 'AdministrativeArea',
+        name: 'Andhra Pradesh',
       },
     },
   };
@@ -154,9 +160,9 @@ export function buildBlogPostingSchema(post: BlogPostSummary) {
       url: SITE_CONFIG.siteUrl,
     },
     publisher: {
-      '@type': 'HVACBusiness',
-      '@id': `${SITE_CONFIG.siteUrl}/#business`,
-      name: SITE_CONFIG.brandName,
+      '@type': 'Organization',
+      '@id': `${SITE_CONFIG.siteUrl}/#organization`,
+      name: SITE_CONFIG.businessName,
       url: SITE_CONFIG.siteUrl,
       logo: {
         '@type': 'ImageObject',
